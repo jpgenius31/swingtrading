@@ -1,0 +1,6 @@
+Broker is inside app.py (not a separate file).
+1) Replace Streamlit Cloud app.py with deploy_bundle/app.py
+2) Reboot app
+3) Click native button row: Broker
+4) Or URL: ?jp_nav=broker
+5) Enter Angel password -> Connect -> Get live LTP
