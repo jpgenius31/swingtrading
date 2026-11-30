@@ -18512,7 +18512,28 @@ def best_live_quote(symbol: str) -> dict:
     up = raw.upper().replace(" ", "")
     nse_q = {}
 
-    # --- 1) NSE only (primary) ---
+    # --- 0) Angel One live (only if THIS session entered password + connected) ---
+    try:
+        if st.session_state.get("_angel_api") and not str(symbol).startswith("^"):
+            tok = st.session_state.get("_angel_token_map") or {}
+            sym_u = clean_symbol(symbol).upper()
+            token = tok.get(sym_u) or tok.get(f"{sym_u}-EQ")
+            tsym = f"{sym_u}-EQ"
+            if token:
+                aq = angel_get_ltp("NSE", tsym, str(token))
+                if aq.get("ok") and aq.get("ltp"):
+                    return {
+                        "price": float(aq["ltp"]),
+                        "pct": 0.0,
+                        "change": 0.0,
+                        "source": "ANGEL_ONE_LIVE",
+                        "label": "Angel LTP",
+                        "updated": india_now().strftime("%H:%M:%S IST"),
+                    }
+    except Exception:
+        pass
+
+    # --- 1) NSE only (primary) when Angel not connected ---
     try:
         if up in ("^NSEI", "NIFTY", "NIFTY50") or "NIFTY50" in up:
             nse_q = nse_index_quote("NIFTY 50") or {}
@@ -20253,21 +20274,42 @@ ANGEL_SESSION_FILE = APP_DIR / "angel_session_meta.json"
 
 
 def _angel_secrets() -> dict:
+    """
+    Hybrid credentials (your preferred setup):
+
+    From Streamlit Secrets (shared app config):
+      - ANGEL_API_KEY
+      - ANGEL_CLIENT_CODE
+      - ANGEL_TOTP_SECRET
+
+    From THIS browser session only (required each time for live Angel):
+      - password / PIN  → session_state angel_password
+
+    Without password → Angel login is refused → app keeps using Yahoo/NSE.
+    Password is never read from secrets unless ANGEL_PASSWORD_IN_SECRETS=true (not recommended).
+    """
     out = {
         "api_key": "",
         "client_code": "",
         "password": "",
         "totp_secret": "",
     }
+    # Secrets: API + client + TOTP only
     try:
         sec = st.secrets
         out["api_key"] = str(sec.get("ANGEL_API_KEY", "") or sec.get("angel_api_key", "") or "")
         out["client_code"] = str(sec.get("ANGEL_CLIENT_CODE", "") or sec.get("angel_client_code", "") or "")
-        out["password"] = str(sec.get("ANGEL_PASSWORD", "") or sec.get("angel_password", "") or "")
         out["totp_secret"] = str(sec.get("ANGEL_TOTP_SECRET", "") or sec.get("angel_totp_secret", "") or "")
+        # Password from secrets only if explicitly allowed
+        allow_pw = str(sec.get("ANGEL_PASSWORD_IN_SECRETS", "") or "").strip().lower() in (
+            "1", "true", "yes", "on",
+        )
+        if allow_pw:
+            out["password"] = str(sec.get("ANGEL_PASSWORD", "") or sec.get("angel_password", "") or "")
     except Exception:
         pass
-    # session overrides (user typed in UI)
+
+    # Session overrides (typed on Broker page) — password always from here in normal use
     for k in list(out.keys()):
         sk = f"angel_{k}"
         if st.session_state.get(sk):
@@ -20284,7 +20326,7 @@ def angel_login(force: bool = False):
 
     creds = _angel_secrets()
     if not creds.get("api_key") or not creds.get("client_code") or not creds.get("password"):
-        return None, "Missing API key / client code / password. Add in Broker page or st.secrets."
+        return None, "Need API key + client code (secrets) and **password this session**. Without password, app uses Yahoo/NSE only."
 
     try:
         from SmartApi import SmartConnect
@@ -20348,6 +20390,38 @@ def angel_search_scrip(exchange: str, search: str) -> list:
     return []
 
 
+
+def angel_get_ltp(exchange: str, tradingsymbol: str, symboltoken: str):
+    """
+    Fetch live LTP from Angel SmartAPI.
+    Returns dict: {ok, ltp, source, raw, error}
+    """
+    api, err = angel_login()
+    if api is None:
+        return {"ok": False, "error": err or "Not logged in", "source": "angel"}
+    try:
+        # SmartAPI: ltpData(exchange, tradingsymbol, symboltoken)
+        if hasattr(api, "ltpData"):
+            raw = api.ltpData(exchange, tradingsymbol, str(symboltoken))
+        elif hasattr(api, "ltpDetails"):
+            raw = api.ltpDetails(exchange, tradingsymbol, str(symboltoken))
+        else:
+            return {"ok": False, "error": "SmartAPI client has no ltpData method", "source": "angel"}
+        data = (raw or {}).get("data") if isinstance(raw, dict) else None
+        ltp = None
+        if isinstance(data, dict):
+            ltp = data.get("ltp") or data.get("Ltp") or data.get("last_price") or data.get("lastPrice")
+        try:
+            ltp = float(ltp) if ltp is not None else None
+        except Exception:
+            ltp = None
+        if ltp is None:
+            return {"ok": False, "error": f"No LTP in response: {raw}", "source": "angel", "raw": raw}
+        return {"ok": True, "ltp": ltp, "source": "ANGEL_ONE_LIVE", "raw": raw, "symbol": tradingsymbol}
+    except Exception as e:
+        return {"ok": False, "error": str(e), "source": "angel"}
+
+
 def angel_place_order(
     tradingsymbol: str,
     symboltoken: str,
@@ -20401,35 +20475,43 @@ def show_broker_angel_page():
     """Connect Angel One + test + optional real order."""
     st.title("🏦 Broker · Angel One SmartAPI")
     st.caption(
-        "Real orders require your Angel API key, client code, PIN/password, and TOTP. "
-        "Prefer **Streamlit secrets** (not plain GitHub). Localhost is not needed for SmartAPI login."
+        "API key + client code + TOTP stay in Streamlit Secrets. "
+        "**Only your password** is needed here to turn on Angel live. "
+        "Without password → dashboard uses **Yahoo / NSE** (same for everyone)."
     )
 
-    st.markdown(
-        """
-**Setup (once)**  
-1. Angel One → Apps / API → create app → copy **API Key**  
-2. Enable **TOTP** in Angel app → copy **TOTP secret**  
-3. On Streamlit Cloud: **Settings → Secrets**:
-```toml
-ANGEL_API_KEY = "your_api_key"
-ANGEL_CLIENT_CODE = "your_client_code"
-ANGEL_PASSWORD = "your_pin_or_password"
-ANGEL_TOTP_SECRET = "your_totp_base32_secret"
-```
-4. `requirements.txt` must include: `smartapi-python` and `pyotp`
-        """
-    )
+    creds_chk = _angel_secrets()
+    has_api = bool(creds_chk.get("api_key") and creds_chk.get("client_code") and creds_chk.get("totp_secret"))
+    if has_api:
+        st.success("Secrets loaded: API key · client code · TOTP ✓ — enter **password** below to go live.")
+    else:
+        st.warning(
+            "Missing ANGEL_API_KEY / ANGEL_CLIENT_CODE / ANGEL_TOTP_SECRET in Streamlit Secrets. "
+            "You can still paste them below once, or add Secrets and reboot."
+        )
 
-    st.markdown("### Credentials (optional if already in secrets)")
-    c1, c2 = st.columns(2)
-    with c1:
-        st.session_state.angel_api_key = st.text_input("API Key", value=st.session_state.get("angel_api_key", ""), type="password")
-        st.session_state.angel_client_code = st.text_input("Client code", value=st.session_state.get("angel_client_code", ""))
-    with c2:
-        st.session_state.angel_password = st.text_input("Password / PIN", value=st.session_state.get("angel_password", ""), type="password")
-        st.session_state.angel_totp_secret = st.text_input("TOTP secret (base32)", value=st.session_state.get("angel_totp_secret", ""), type="password")
-        st.session_state.angel_totp_manual = st.text_input("Or paste 6-digit TOTP now", value="")
+    st.markdown("### Unlock Angel live (password only)")
+    st.session_state.angel_password = st.text_input(
+        "Angel password / PIN (this session only)",
+        value=st.session_state.get("angel_password", ""),
+        type="password",
+        key="angel_pw_input",
+    )
+    # Keep optional overrides collapsed
+    with st.expander("Override API / client / TOTP (only if not in Secrets)", expanded=not has_api):
+        c1, c2 = st.columns(2)
+        with c1:
+            st.session_state.angel_api_key = st.text_input(
+                "API Key", value=st.session_state.get("angel_api_key", "") or creds_chk.get("api_key", ""), type="password"
+            )
+            st.session_state.angel_client_code = st.text_input(
+                "Client code", value=st.session_state.get("angel_client_code", "") or creds_chk.get("client_code", "")
+            )
+        with c2:
+            st.session_state.angel_totp_secret = st.text_input(
+                "TOTP secret", value=st.session_state.get("angel_totp_secret", "") or creds_chk.get("totp_secret", ""), type="password"
+            )
+            st.session_state.angel_totp_manual = st.text_input("Or paste 6-digit TOTP now", value="")
 
     if st.button("🔌 Connect / Login", type="primary", key="angel_login_btn"):
         st.session_state.pop("_angel_api", None)
@@ -20441,9 +20523,15 @@ ANGEL_TOTP_SECRET = "your_totp_base32_secret"
             st.json({k: info.get(k) for k in list(info.keys())[:8]} if isinstance(info, dict) else {"info": str(info)})
 
     if st.session_state.get("_angel_api"):
-        st.success("Session active in memory (this server process).")
+        st.success("Angel connected for **this session only**. Other visitors do not see this.")
+        if st.button("Disconnect Angel (this session)", key="angel_logout_btn"):
+            for k in ("_angel_api", "_angel_auth", "_angel_jwt", "angel_real_orders", "angel_real_orders_cb"):
+                st.session_state.pop(k, None)
+            st.session_state.angel_real_orders = False
+            st.success("Disconnected.")
+            st.rerun()
     else:
-        st.warning("Not connected.")
+        st.warning("Not connected — Angel live quotes/orders hidden until you login.")
 
     st.divider()
     st.markdown("### Real order (careful)")
@@ -20486,6 +20574,41 @@ ANGEL_TOTP_SECRET = "your_totp_base32_secret"
                 else:
                     st.error(res.get("error") or res)
 
+    st.divider()
+    st.markdown("### 📡 Live feed test (Angel One)")
+    st.caption(
+        "If this shows a price and **Source = ANGEL_ONE_LIVE**, Angel live feed is working for your session. "
+        "Other users of the app will not see this unless they login with their own keys."
+    )
+    if st.session_state.get("_angel_api"):
+        lc1, lc2, lc3, lc4 = st.columns(4)
+        with lc1:
+            lq_ex = st.selectbox("Exchange", ["NSE", "NFO", "BSE"], key="angel_ltp_ex")
+        with lc2:
+            lq_sym = st.text_input("Trading symbol", value="RELIANCE-EQ", key="angel_ltp_sym")
+        with lc3:
+            lq_tok = st.text_input("Symbol token", value="2885", key="angel_ltp_tok",
+                                   help="Use Search below if you do not know the token. RELIANCE NSE token is often 2885.")
+        with lc4:
+            st.write("")
+            st.write("")
+            go_ltp = st.button("Get live LTP", type="primary", key="angel_ltp_btn")
+        if go_ltp:
+            res = angel_get_ltp(lq_ex, lq_sym.strip(), lq_tok.strip())
+            if res.get("ok"):
+                st.success(
+                    f"**LIVE from Angel One** · {lq_sym} · **₹{res['ltp']:,.2f}** · source=`{res.get('source')}`"
+                )
+                st.metric("Angel LTP", f"₹{res['ltp']:,.2f}")
+                st.session_state["_angel_last_ltp"] = res
+            else:
+                st.error(res.get("error") or "LTP failed")
+        elif st.session_state.get("_angel_last_ltp", {}).get("ok"):
+            prev = st.session_state["_angel_last_ltp"]
+            st.info(f"Last Angel quote in this session: **₹{prev.get('ltp')}** · `{prev.get('symbol')}` · `{prev.get('source')}`")
+    else:
+        st.warning("Connect / Login above first — then use **Get live LTP** here to confirm the feed.")
+
     st.markdown("### Search scrip (token helper)")
     q = st.text_input("Search", placeholder="RELIANCE")
     ex = st.selectbox("Search exchange", ["NSE", "NFO", "BSE"], key="angel_search_ex")
@@ -20495,6 +20618,23 @@ ANGEL_TOTP_SECRET = "your_totp_base32_secret"
             st.info("No rows (login first, or API returned empty).")
         else:
             st.dataframe(pd.DataFrame(rows).head(30), use_container_width=True)
+            st.caption("Copy **token** / **symbol** from this table into the Live feed test above.")
+            # Cache tokens so live_quote can use Angel for these symbols
+            try:
+                mp = dict(st.session_state.get("_angel_token_map") or {})
+                for r in rows:
+                    if not isinstance(r, dict):
+                        continue
+                    sym = str(r.get("symbol") or r.get("tradingsymbol") or r.get("name") or "").upper()
+                    tok = r.get("symboltoken") or r.get("token") or r.get("symbolToken")
+                    if sym and tok:
+                        mp[sym] = str(tok)
+                        base = sym.replace("-EQ", "").replace("-eq", "")
+                        mp[base] = str(tok)
+                        mp[f"{base}-EQ"] = str(tok)
+                st.session_state["_angel_token_map"] = mp
+            except Exception:
+                pass
 
     st.caption(
         "Options (NFO) need correct option tradingsymbol + token for the expiry/strike. "
