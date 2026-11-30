@@ -13718,6 +13718,10 @@ def show_pattern_hub():
 
 
 def show_tools_hub():
+    if st.button("🏦 Broker · Angel One", use_container_width=True, key="tools_to_broker"):
+        st.session_state.page = "Broker Angel"
+        st.rerun()
+
     st.markdown(
         """
         <div style="border-radius:14px;padding:16px 18px;margin-bottom:12px;
@@ -31070,6 +31074,7 @@ def render_header_nav():
               {_pill("swing", "Swing")}
               {_pill("tools", "Tools")}
               {_pill("intraday", "F&amp;O")}
+              {_pill("broker", "Broker")}
               {_pill("scanner", "ScanQ")}
               <a class="jp-pill jp-pill-scan" href="?jp_nav=scan" target="_self"
                  title="Run scan" onclick="try{{window.parent.location.search='?jp_nav=scan';return false;}}catch(e){{}}">▶</a>
@@ -31519,6 +31524,10 @@ if st.session_state.page == "Dashboard":
     st.markdown("### Quick actions")
 
     # Quick access to index charts + BUY/SELL
+    if st.button("🏦 Broker · Angel One (login + live LTP)", use_container_width=True, key="dash_broker"):
+        st.session_state.page = "Broker Angel"
+        st.rerun()
+
     q1, q2, q3, q4 = st.columns(4)
     with q1:
         if st.button("📈 NIFTY Chart + Analysis", use_container_width=True, key="dash_nifty"):
