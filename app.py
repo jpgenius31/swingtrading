@@ -20523,8 +20523,21 @@ def show_broker_angel_page():
         if api is None:
             st.error(str(info))
         else:
-            st.success("Logged in to Angel One SmartAPI.")
-            st.json({k: info.get(k) for k in list(info.keys())[:8]} if isinstance(info, dict) else {"info": str(info)})
+            st.success("Logged in to Angel One SmartAPI — live feed unlocked for this session.")
+            # Seed RELIANCE token for live tests
+            try:
+                mp = dict(st.session_state.get("_angel_token_map") or {})
+                mp.setdefault("RELIANCE", "2885")
+                mp.setdefault("RELIANCE-EQ", "2885")
+                st.session_state["_angel_token_map"] = mp
+                demo = angel_get_ltp("NSE", "RELIANCE-EQ", "2885")
+                if demo.get("ok"):
+                    st.success(f"Angel live sample: RELIANCE-EQ **₹{demo['ltp']:,.2f}** · `{demo.get('source')}`")
+                    st.session_state["_angel_last_ltp"] = demo
+                else:
+                    st.warning(f"Login OK but sample LTP failed: {demo.get('error')} — try Live feed test below.")
+            except Exception as _ae:
+                st.caption(f"Sample LTP: {_ae}")
 
     if st.session_state.get("_angel_api"):
         st.success("Angel connected for **this session only**. Other visitors do not see this.")
@@ -31107,6 +31120,28 @@ def render_header_nav():
         """,
         unsafe_allow_html=True,
     )
+    # Native buttons (Cloud-safe) — HTML pills sometimes don't navigate in iframe
+    _nb = st.columns([1, 1, 1, 1, 1, 1, 1, 1])
+    _nav_btns = [
+        (0, "Home", "Dashboard"),
+        (1, "My", "My Page"),
+        (2, "Swing", "Swing Hub"),
+        (3, "Tools", "Tools Hub"),
+        (4, "F&O", "Intraday FO"),
+        (5, "Broker", "Broker Angel"),
+        (6, "ScanQ", "Scanner Query"),
+    ]
+    for _i, _lab, _page in _nav_btns:
+        with _nb[_i]:
+            if st.button(_lab, use_container_width=True, key=f"jp_navbtn_{_lab}"):
+                st.session_state.page = _page
+                st.rerun()
+    with _nb[7]:
+        if st.button("▶ Scan", use_container_width=True, key="jp_navbtn_scan"):
+            st.session_state["_force_do_scan"] = True
+            st.session_state.page = "Dashboard"
+            st.rerun()
+
     _sp, _gear = st.columns([12, 1])
     with _gear:
         try:
