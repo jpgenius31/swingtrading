@@ -20931,206 +20931,220 @@ def angel_place_order(
 
 
 def show_broker_angel_page():
-    """Connect Angel One + test + optional real order."""
-    st.title("🏦 Broker · Angel One SmartAPI")
-    try:
-        angel_live_banner()
-        recommendation_stock_dropdown(
-            "Recommendations (from last scan) — pick one",
-            key="dd_broker_rec",
+    """
+    Broker tab:
+    - Before login: only a clean password + Connect box (no other data).
+    - After login: Angel live predictions, LTP, fuzzy symbol dropdown, links to Swing/Tools/F&O.
+    """
+    st.markdown("## 🏦 Broker · Angel One")
+
+    connected = is_angel_live()
+
+    # ---------- NOT LOGGED IN: single password box only ----------
+    if not connected:
+        st.markdown(
+            """
+<div style="max-width:520px;margin:24px auto;padding:28px 24px;border-radius:16px;
+border:1px solid #334155;background:#0f172a;box-shadow:0 8px 24px rgba(0,0,0,.35);">
+  <div style="font-size:1.25rem;font-weight:700;color:#f8fafc;margin-bottom:8px;">Unlock Angel Live</div>
+  <div style="color:#94a3b8;font-size:0.9rem;margin-bottom:4px;">
+    API key · client code · TOTP are already in Secrets.<br/>
+    Enter <b>password / PIN</b> only. Until then the rest of the app uses Yahoo / NSE / past scan.
+  </div>
+</div>
+""",
+            unsafe_allow_html=True,
         )
-    except Exception:
-        pass
-    st.caption(
-        "API key + client code + TOTP stay in Streamlit Secrets. "
-        "**Only your password** is needed here to turn on Angel live. "
-        "Without password → dashboard uses **Yahoo / NSE** (same for everyone)."
-    )
-
-    creds_chk = _angel_secrets()
-    has_api = bool(creds_chk.get("api_key") and creds_chk.get("client_code") and creds_chk.get("totp_secret"))
-    if has_api:
-        st.success("Secrets loaded: API key · client code · TOTP ✓ — enter **password** below to go live.")
-    else:
-        st.warning(
-            "Missing ANGEL_API_KEY / ANGEL_CLIENT_CODE / ANGEL_TOTP_SECRET in Streamlit Secrets. "
-            "You can still paste them below once, or add Secrets and reboot."
-        )
-
-    st.markdown("### Unlock Angel live (password only)")
-    st.session_state.angel_password = st.text_input(
-        "Angel password / PIN (this session only)",
-        value=st.session_state.get("angel_password", ""),
-        type="password",
-        key="angel_pw_input",
-    )
-    # Keep optional overrides collapsed
-    with st.expander("Override API / client / TOTP (only if not in Secrets)", expanded=not has_api):
-        c1, c2 = st.columns(2)
-        with c1:
-            st.session_state.angel_api_key = st.text_input(
-                "API Key", value=st.session_state.get("angel_api_key", "") or creds_chk.get("api_key", ""), type="password"
-            )
-            st.session_state.angel_client_code = st.text_input(
-                "Client code", value=st.session_state.get("angel_client_code", "") or creds_chk.get("client_code", "")
-            )
-        with c2:
-            st.session_state.angel_totp_secret = st.text_input(
-                "TOTP secret", value=st.session_state.get("angel_totp_secret", "") or creds_chk.get("totp_secret", ""), type="password"
-            )
-            st.session_state.angel_totp_manual = st.text_input("Or paste 6-digit TOTP now", value="")
-
-    if st.button("🔌 Connect / Login", type="primary", key="angel_login_btn"):
-        st.session_state.pop("_angel_api", None)
-        api, info = angel_login(force=True)
-        if api is None:
-            st.error(str(info))
+        creds_chk = _angel_secrets()
+        has_api = bool(creds_chk.get("api_key") and creds_chk.get("client_code") and creds_chk.get("totp_secret"))
+        if has_api:
+            st.success("Secrets ready (API · client · TOTP). Password unlocks live Angel.")
         else:
-            st.success("Logged in to Angel One SmartAPI — live feed unlocked for this session.")
-            # Seed RELIANCE token for live tests
-            try:
-                ensure_angel_token_map()
-                # Auto predictions — no Scan button required
-                try:
-                    with st.spinner("Building Angel live predictions…"):
-                        run_angel_live_predictions(max_stocks=30)
-                    st.session_state["_angel_pred_done_session"] = True
-                except Exception as _rp:
-                    st.caption(f"Auto predict: {_rp}")
-                mp = st.session_state.get("_angel_token_map") or {}
-                demo = angel_get_ltp("NSE", "RELIANCE-EQ", "2885")
-                if demo.get("ok"):
-                    st.success(f"Angel live sample: RELIANCE-EQ **₹{demo['ltp']:,.2f}** · `{demo.get('source')}`")
-                    st.session_state["_angel_last_ltp"] = demo
-                else:
-                    st.warning(f"Login OK but sample LTP failed: {demo.get('error')} — try Live feed test below.")
-            except Exception as _ae:
-                st.caption(f"Sample LTP: {_ae}")
+            st.warning("Add ANGEL_API_KEY, ANGEL_CLIENT_CODE, ANGEL_TOTP_SECRET in Streamlit Secrets.")
 
-    if st.session_state.get("_angel_api"):
-        st.success("Angel connected for **this session only**. Other visitors do not see this.")
-        if st.button("Disconnect Angel (this session)", key="angel_logout_btn"):
-            for k in ("_angel_api", "_angel_auth", "_angel_jwt", "angel_real_orders", "angel_real_orders_cb"):
+        col_a, col_b, col_c = st.columns([1, 2, 1])
+        with col_b:
+            st.session_state.angel_password = st.text_input(
+                "Angel password / PIN",
+                value=st.session_state.get("angel_password", ""),
+                type="password",
+                key="angel_pw_gate",
+                placeholder="Enter PIN / password",
+            )
+            with st.expander("Override API / client / TOTP (only if missing in Secrets)", expanded=not has_api):
+                st.session_state.angel_api_key = st.text_input("API Key", value=st.session_state.get("angel_api_key", ""), type="password")
+                st.session_state.angel_client_code = st.text_input("Client code", value=st.session_state.get("angel_client_code", ""))
+                st.session_state.angel_totp_secret = st.text_input("TOTP secret", value=st.session_state.get("angel_totp_secret", ""), type="password")
+                st.session_state.angel_totp_manual = st.text_input("Or 6-digit TOTP now", value="")
+            if st.button("🔌 Connect / Login", type="primary", use_container_width=True, key="angel_login_btn"):
+                st.session_state.pop("_angel_api", None)
+                api, info = angel_login(force=True)
+                if api is None:
+                    st.error(str(info))
+                else:
+                    st.success("Angel live unlocked.")
+                    try:
+                        ensure_angel_token_map()
+                        with st.spinner("Building Angel live predictions (no Scan button)…"):
+                            run_angel_live_predictions(max_stocks=30)
+                        st.session_state["_angel_pred_done_session"] = True
+                    except Exception as _rp:
+                        st.caption(f"Auto predict: {_rp}")
+                    st.rerun()
+        return
+
+    # ---------- LOGGED IN: Angel workspace ----------
+    st.success("**ANGEL LIVE MODE** — prices & predictions prefer Angel One for this session.")
+    top = st.columns([2, 1, 1, 1, 1])
+    with top[0]:
+        st.caption("Same workflow as Swing / Tools / F&O — data source is Angel while connected.")
+    with top[1]:
+        if st.button("Swing", use_container_width=True, key="ang_go_swing"):
+            st.session_state.page = "Swing Hub"
+            st.rerun()
+    with top[2]:
+        if st.button("Tools", use_container_width=True, key="ang_go_tools"):
+            st.session_state.page = "Tools Hub"
+            st.rerun()
+    with top[3]:
+        if st.button("F&O", use_container_width=True, key="ang_go_fo"):
+            st.session_state.page = "Intraday FO"
+            st.rerun()
+    with top[4]:
+        if st.button("Disconnect", use_container_width=True, key="angel_logout_btn"):
+            for k in ("_angel_api", "_angel_auth", "_angel_jwt", "angel_real_orders", "angel_real_orders_cb",
+                      "_angel_pred_done_session"):
                 st.session_state.pop(k, None)
             st.session_state.angel_real_orders = False
-            st.success("Disconnected.")
             st.rerun()
-    else:
-        st.warning("Not connected — Angel live quotes/orders hidden until you login.")
 
-    st.divider()
-    st.markdown("### Real order (careful)")
-    st.session_state.angel_real_orders = st.checkbox(
-        "Enable REAL orders (unchecked = paper only app-wide for broker bridge)",
-        value=bool(st.session_state.get("angel_real_orders", False)),
-        key="angel_real_orders_cb",
-    )
-    st.session_state.angel_real_orders = bool(st.session_state.get("angel_real_orders_cb", False))
+    # Fuzzy symbol dropdown (all seeded tokens + scan results)
+    ensure_angel_token_map()
+    mp = st.session_state.get("_angel_token_map") or {}
+    sym_opts = sorted({str(k).replace("-EQ", "").upper() for k in mp.keys() if k and not str(k).endswith("-EQ") or True})
+    sym_opts = sorted({str(k).upper().replace("-EQ", "") for k in list(ANGEL_NSE_TOKEN_SEED.keys()) + list(mp.keys())})
+    res = st.session_state.get("angel_live_predictions")
+    if res is None:
+        res = st.session_state.get("results")
+    if res is not None and not getattr(res, "empty", True) and "Stock" in getattr(res, "columns", []):
+        for s in res["Stock"].astype(str).head(100):
+            if s and s.upper() not in sym_opts:
+                sym_opts.append(s.upper())
+    sym_opts = sorted(set(sym_opts))
 
-    with st.form("angel_order_form"):
-        exchange = st.selectbox("Exchange", ["NSE", "NFO", "BSE"], index=0)
-        tsym = st.text_input("Trading symbol", placeholder="RELIANCE-EQ or NIFTY option symbol")
-        token = st.text_input("Symbol token (from Angel search / contract)", placeholder="e.g. 2885")
-        side = st.selectbox("Side", ["BUY", "SELL"])
-        qty = st.number_input("Quantity", min_value=1, value=1)
-        product = st.selectbox("Product", ["INTRADAY", "DELIVERY", "CARRYFORWARD"])
-        otype = st.selectbox("Order type", ["MARKET", "LIMIT"])
-        price = st.number_input("Limit price (if LIMIT)", min_value=0.0, value=0.0)
-        submitted = st.form_submit_button("Place REAL order")
-        if submitted:
-            if not st.session_state.get("angel_real_orders"):
-                st.error("Enable REAL orders checkbox first.")
-            elif not tsym or not token:
-                st.error("Trading symbol and token required.")
-            else:
-                res = angel_place_order(
-                    tradingsymbol=tsym,
-                    symboltoken=token,
-                    transactiontype=side,
-                    exchange=exchange,
-                    ordertype=otype,
-                    producttype=product,
-                    quantity=int(qty),
-                    price=float(price),
-                )
-                if res.get("ok"):
-                    st.success(f"Order sent. id={res.get('orderid')}")
-                    st.write(res.get("raw"))
+    q = st.text_input("Fuzzy search symbol (type REL → Reliance…)", key="angel_fuzzy_q", placeholder="e.g. reli, tcs, hdfc")
+    filtered = [s for s in sym_opts if not q or q.upper() in s.upper()][:80]
+    if not filtered:
+        filtered = sym_opts[:40]
+    pick = st.selectbox("Symbol dropdown", filtered, key="angel_fuzzy_pick")
+    if pick:
+        tok = mp.get(pick) or mp.get(f"{pick}-EQ") or ANGEL_NSE_TOKEN_SEED.get(pick)
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            st.write(f"**{pick}**")
+        with c2:
+            st.write(f"Token: `{tok or '—'}`")
+        with c3:
+            if tok and st.button("Get Angel LTP", key="angel_fuzzy_ltp"):
+                r = angel_get_ltp("NSE", f"{pick}-EQ", str(tok))
+                if r.get("ok"):
+                    st.success(f"₹{r['ltp']:,.2f} · ANGEL_ONE_LIVE")
+                    st.session_state["_angel_last_ltp"] = r
                 else:
-                    st.error(res.get("error") or res)
+                    st.error(r.get("error"))
 
-    st.divider()
     try:
         show_angel_live_prediction_desk()
     except Exception as _apd:
-        st.caption(f"Angel prediction desk: {_apd}")
+        st.caption(f"Predictions: {_apd}")
 
-    st.divider()
-    st.markdown("### 📡 Live feed test (Angel One)")
-    st.caption(
-        "If this shows a price and **Source = ANGEL_ONE_LIVE**, Angel live feed is working for your session. "
-        "Other users of the app will not see this unless they login with their own keys."
-    )
-    if st.session_state.get("_angel_api"):
-        lc1, lc2, lc3, lc4 = st.columns(4)
-        with lc1:
-            lq_ex = st.selectbox("Exchange", ["NSE", "NFO", "BSE"], key="angel_ltp_ex")
-        with lc2:
-            lq_sym = st.text_input("Trading symbol", value="RELIANCE-EQ", key="angel_ltp_sym")
-        with lc3:
-            lq_tok = st.text_input("Symbol token", value="2885", key="angel_ltp_tok",
-                                   help="Use Search below if you do not know the token. RELIANCE NSE token is often 2885.")
-        with lc4:
-            st.write("")
-            st.write("")
-            go_ltp = st.button("Get live LTP", type="primary", key="angel_ltp_btn")
-        if go_ltp:
-            res = angel_get_ltp(lq_ex, lq_sym.strip(), lq_tok.strip())
-            if res.get("ok"):
-                st.success(
-                    f"**LIVE from Angel One** · {lq_sym} · **₹{res['ltp']:,.2f}** · source=`{res.get('source')}`"
-                )
-                st.metric("Angel LTP", f"₹{res['ltp']:,.2f}")
-                st.session_state["_angel_last_ltp"] = res
-            else:
-                st.error(res.get("error") or "LTP failed")
-        elif st.session_state.get("_angel_last_ltp", {}).get("ok"):
-            prev = st.session_state["_angel_last_ltp"]
-            st.info(f"Last Angel quote in this session: **₹{prev.get('ltp')}** · `{prev.get('symbol')}` · `{prev.get('source')}`")
-    else:
-        st.warning("Connect / Login above first — then use **Get live LTP** here to confirm the feed.")
-
-    st.markdown("### Search scrip (token helper)")
-    q = st.text_input("Search", placeholder="RELIANCE")
-    ex = st.selectbox("Search exchange", ["NSE", "NFO", "BSE"], key="angel_search_ex")
-    if st.button("Search") and q:
-        rows = angel_search_scrip(ex, q)
-        if not rows:
-            st.info("No rows (login first, or API returned empty).")
+    st.markdown("### Live feed test")
+    lc1, lc2, lc3, lc4 = st.columns(4)
+    with lc1:
+        lq_ex = st.selectbox("Exchange", ["NSE", "NFO", "BSE"], key="angel_ltp_ex")
+    with lc2:
+        lq_sym = st.text_input("Trading symbol", value=f"{pick}-EQ" if pick else "RELIANCE-EQ", key="angel_ltp_sym")
+    with lc3:
+        default_tok = ""
+        if pick:
+            default_tok = str(mp.get(pick) or ANGEL_NSE_TOKEN_SEED.get(pick) or "2885")
+        lq_tok = st.text_input("Symbol token", value=default_tok or "2885", key="angel_ltp_tok")
+    with lc4:
+        st.write("")
+        go_ltp = st.button("Get live LTP", type="primary", key="angel_ltp_btn")
+    if go_ltp:
+        resltp = angel_get_ltp(lq_ex, lq_sym.strip(), lq_tok.strip())
+        if resltp.get("ok"):
+            st.success(f"**LIVE from Angel One** · {lq_sym} · **₹{resltp['ltp']:,.2f}** · `ANGEL_ONE_LIVE`")
+            st.session_state["_angel_last_ltp"] = resltp
         else:
-            st.dataframe(pd.DataFrame(rows).head(30), use_container_width=True)
-            st.caption("Copy **token** / **symbol** from this table into the Live feed test above.")
-            # Cache tokens so live_quote can use Angel for these symbols
-            try:
-                mp = dict(st.session_state.get("_angel_token_map") or {})
-                for r in rows:
-                    if not isinstance(r, dict):
-                        continue
-                    sym = str(r.get("symbol") or r.get("tradingsymbol") or r.get("name") or "").upper()
-                    tok = r.get("symboltoken") or r.get("token") or r.get("symbolToken")
-                    if sym and tok:
-                        mp[sym] = str(tok)
-                        base = sym.replace("-EQ", "").replace("-eq", "")
-                        mp[base] = str(tok)
-                        mp[f"{base}-EQ"] = str(tok)
-                st.session_state["_angel_token_map"] = mp
-            except Exception:
-                pass
+            st.error(resltp.get("error") or "LTP failed")
+    elif st.session_state.get("_angel_last_ltp", {}).get("ok"):
+        prev = st.session_state["_angel_last_ltp"]
+        st.info(f"Last Angel quote: **₹{prev.get('ltp')}** · `{prev.get('symbol')}` · ANGEL_ONE_LIVE")
 
-    st.caption(
-        "Options (NFO) need correct option tradingsymbol + token for the expiry/strike. "
-        "Equity is simpler for first live tests."
-    )
+    with st.expander("Search scrip (token helper)", expanded=False):
+        q2 = st.text_input("Search", placeholder="RELIANCE", key="angel_search_q2")
+        ex = st.selectbox("Search exchange", ["NSE", "NFO", "BSE"], key="angel_search_ex")
+        if st.button("Search", key="angel_search_btn") and q2:
+            rows = angel_search_scrip(ex, q2)
+            if not rows:
+                st.info("No rows.")
+            else:
+                st.dataframe(pd.DataFrame(rows).head(30), use_container_width=True, hide_index=True)
+                try:
+                    mp2 = dict(st.session_state.get("_angel_token_map") or {})
+                    for r in rows:
+                        if not isinstance(r, dict):
+                            continue
+                        sym = str(r.get("symbol") or r.get("tradingsymbol") or "").upper()
+                        tok = r.get("symboltoken") or r.get("token") or r.get("symbolToken")
+                        if sym and tok:
+                            base = sym.replace("-EQ", "")
+                            mp2[base] = str(tok)
+                            mp2[f"{base}-EQ"] = str(tok)
+                    st.session_state["_angel_token_map"] = mp2
+                except Exception:
+                    pass
+
+    with st.expander("Real order (careful)", expanded=False):
+        st.session_state.angel_real_orders = st.checkbox(
+            "Enable REAL orders",
+            value=bool(st.session_state.get("angel_real_orders", False)),
+            key="angel_real_orders_cb",
+        )
+        st.session_state.angel_real_orders = bool(st.session_state.get("angel_real_orders_cb", False))
+        with st.form("angel_order_form"):
+            exchange = st.selectbox("Exchange", ["NSE", "NFO", "BSE"], index=0)
+            tsym = st.text_input("Trading symbol", value=f"{pick}-EQ" if pick else "RELIANCE-EQ")
+            token = st.text_input("Symbol token", value=str(mp.get(pick) or ANGEL_NSE_TOKEN_SEED.get(pick) or ""))
+            side = st.selectbox("Side", ["BUY", "SELL"])
+            qty = st.number_input("Quantity", min_value=1, value=1)
+            product = st.selectbox("Product", ["INTRADAY", "DELIVERY", "CARRYFORWARD"])
+            otype = st.selectbox("Order type", ["MARKET", "LIMIT"])
+            price = st.number_input("Limit price (if LIMIT)", min_value=0.0, value=0.0)
+            submitted = st.form_submit_button("Place REAL order")
+            if submitted:
+                if not st.session_state.get("angel_real_orders"):
+                    st.error("Enable REAL orders checkbox first.")
+                elif not tsym or not token:
+                    st.error("Trading symbol and token required.")
+                else:
+                    res = angel_place_order(
+                        tradingsymbol=tsym,
+                        symboltoken=token,
+                        transactiontype=side,
+                        exchange=exchange,
+                        ordertype=otype,
+                        producttype=product,
+                        quantity=int(qty),
+                        price=float(price),
+                    )
+                    if res.get("ok"):
+                        st.success(f"Order sent. id={res.get('orderid')}")
+                    else:
+                        st.error(res.get("error") or res)
+
 
 
 def place_broker_or_paper(
@@ -31594,27 +31608,6 @@ def render_header_nav():
         """,
         unsafe_allow_html=True,
     )
-    # Native buttons (Cloud-safe) — HTML pills sometimes don't navigate in iframe
-    _nb = st.columns([1, 1, 1, 1, 1, 1, 1, 1])
-    _nav_btns = [
-        (0, "Home", "Dashboard"),
-        (1, "My", "My Page"),
-        (2, "Swing", "Swing Hub"),
-        (3, "Tools", "Tools Hub"),
-        (4, "F&O", "Intraday FO"),
-        (5, "Broker", "Broker Angel"),
-        (6, "ScanQ", "Scanner Query"),
-    ]
-    for _i, _lab, _page in _nav_btns:
-        with _nb[_i]:
-            if st.button(_lab, use_container_width=True, key=f"jp_navbtn_{_lab}"):
-                st.session_state.page = _page
-                st.rerun()
-    with _nb[7]:
-        if st.button("▶ Scan", use_container_width=True, key="jp_navbtn_scan"):
-            st.session_state["_force_do_scan"] = True
-            st.session_state.page = "Dashboard"
-            st.rerun()
 
     _sp, _gear = st.columns([12, 1])
     with _gear:
