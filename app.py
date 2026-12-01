@@ -14718,23 +14718,62 @@ def show_strategy_lab(results: pd.DataFrame):
         "backtest efficiency (up to ~5y), live stock signals for Angel One, and beginner lessons. "
         "Efficiency = target hit **before** stop. Not a guarantee of any fixed %."
     )
+
+    # Prefer Angel live predictions when Broker session is connected
+    angel_mode = False
     try:
-        meta_p = APP_DIR / "latest_results_meta.json"
-        ist_s = ""
-        if meta_p.exists():
-            import json as _json
-            ist_s = str(_json.loads(meta_p.read_text()).get("saved_at_ist") or "")
-        today = india_now().strftime("%Y-%m-%d")
-        if ist_s and today not in ist_s:
-            st.error(
-                f"Scan data is **not from today** (last: **{ist_s or 'unknown'}**). "
-                "GitHub Mon–Fri jobs may have failed to push. "
-                "**Actions → Market Scan → Run workflow → full_scan**, then **Reload scan** in the app header."
-            )
-        elif not ist_s:
-            st.warning("No local scan meta — press **Reload scan** / check GITHUB_RESULTS_RAW secret.")
+        angel_mode = is_angel_live()
     except Exception:
-        pass
+        angel_mode = False
+
+    if angel_mode:
+        try:
+            ap = st.session_state.get("angel_live_predictions")
+            if ap is None or getattr(ap, "empty", True):
+                fp = APP_DIR / "angel_live_predictions.csv"
+                if fp.exists():
+                    ap = pd.read_csv(fp)
+                    st.session_state["angel_live_predictions"] = ap
+            if (ap is None or getattr(ap, "empty", True)) and st.button(
+                "🔄 Build Angel live strategy list now", key="lab_angel_build"
+            ):
+                with st.spinner("Angel LTP + predictions…"):
+                    ap = run_angel_live_predictions(max_stocks=35)
+            if ap is not None and not getattr(ap, "empty", True):
+                results = ap
+                st.session_state["results"] = ap
+                st.success(
+                    f"**Using Angel live predictions** · **{len(ap)}** stocks · "
+                    f"not GitHub scan · {india_now().strftime('%H:%M IST')}"
+                )
+            else:
+                st.info(
+                    "Angel is connected but predictions are empty. "
+                    "Open **Broker** once after login (auto-run) or press the build button above."
+                )
+        except Exception as _ae:
+            st.caption(f"Angel strategy feed: {_ae}")
+    else:
+        # Only warn about GitHub scan age when NOT on Angel live
+        try:
+            meta_p = APP_DIR / "latest_results_meta.json"
+            ist_s = ""
+            if meta_p.exists():
+                import json as _json
+                ist_s = str(_json.loads(meta_p.read_text()).get("saved_at_ist") or "")
+            today = india_now().strftime("%Y-%m-%d")
+            if ist_s and today not in ist_s:
+                st.error(
+                    f"Scan data is **not from today** (last: **{ist_s or 'unknown'}**). "
+                    "Either **Broker → password → Connect** for Angel live predictions, "
+                    "or refresh GitHub scan / **Reload scan**."
+                )
+            elif not ist_s:
+                st.warning(
+                    "No scan meta — use **Broker** login for Angel live, or **Reload scan** for GitHub data."
+                )
+        except Exception:
+            pass
 
     try:
         reg = nifty_market_regime()
@@ -20324,9 +20363,8 @@ def angel_live_banner():
     """Show global mode: Angel live vs scan/Yahoo-NSE."""
     if is_angel_live():
         st.success(
-            "🏦 **ANGEL LIVE MODE** — prices on this session prefer Angel One LTP. "
-            "Strategies use the last scan for signals; **Current Price** updates from Angel when token is known. "
-            "Disconnect on Broker page to return to Yahoo/NSE."
+            "🏦 **ANGEL LIVE MODE** — Strategy Lab / prices prefer **Angel live predictions** "
+            "(not the old GitHub scan). Disconnect on **Broker** to use GitHub / Yahoo / NSE again."
         )
     else:
         st.caption(
