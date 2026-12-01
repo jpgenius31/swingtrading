@@ -11552,6 +11552,11 @@ def show_fo_analysis_dashboard(results: pd.DataFrame = None):
 
 
 def show_915_strategy_desk():
+    try:
+        angel_live_banner()
+        recommendation_stock_dropdown("9:15 desk · pick scan recommendation", key="dd_915_rec")
+    except Exception:
+        pass
     """
     Dedicated page: 9:15–9:30 strategy trades — after 9:30 check results,
     stock name, BUY CE/PE @ price, 1-minute chart for the open window.
@@ -18516,12 +18521,13 @@ def best_live_quote(symbol: str) -> dict:
     up = raw.upper().replace(" ", "")
     nse_q = {}
 
-    # --- 0) Angel One live (only if THIS session entered password + connected) ---
+    # --- 0) Angel One live (session login only) ---
     try:
-        if st.session_state.get("_angel_api") and not str(symbol).startswith("^"):
+        if is_angel_live() and not str(symbol).startswith("^"):
+            ensure_angel_token_map()
             tok = st.session_state.get("_angel_token_map") or {}
-            sym_u = clean_symbol(symbol).upper()
-            token = tok.get(sym_u) or tok.get(f"{sym_u}-EQ")
+            sym_u = clean_symbol(symbol).upper().replace(".NS", "")
+            token = tok.get(sym_u) or tok.get(f"{sym_u}-EQ") or ANGEL_NSE_TOKEN_SEED.get(sym_u)
             tsym = f"{sym_u}-EQ"
             if token:
                 aq = angel_get_ltp("NSE", tsym, str(token))
@@ -20276,6 +20282,455 @@ def trade_quality_check(
 
 ANGEL_SESSION_FILE = APP_DIR / "angel_session_meta.json"
 
+# Common NSE equity tokens (Angel symboltoken) — extended on search/login
+ANGEL_NSE_TOKEN_SEED = {
+    "RELIANCE": "2885", "TCS": "11536", "HDFCBANK": "1333", "ICICIBANK": "4963",
+    "INFY": "1594", "ITC": "1660", "SBIN": "3045", "BHARTIARTL": "10604",
+    "LT": "11483", "AXISBANK": "5900", "KOTAKBANK": "1922", "BAJFINANCE": "317",
+    "ASIANPAINT": "236", "HCLTECH": "7229", "MARUTI": "10999", "SUNPHARMA": "3351",
+    "TITAN": "3506", "NTPC": "11630", "TATAMOTORS": "3456", "POWERGRID": "14977",
+    "ULTRACEMCO": "11532", "M&M": "2031", "WIPRO": "3787", "ONGC": "2475",
+    "TATASTEEL": "3499", "COALINDIA": "20374", "JSWSTEEL": "11723", "ADANIENT": "25",
+    "TECHM": "13538", "HINDALCO": "1363", "NESTLEIND": "17963", "INDUSINDBK": "5258",
+    "CIPLA": "694", "DRREDDY": "881", "BPCL": "526", "EICHERMOT": "910",
+    "APOLLOHOSP": "157", "HEROMOTOCO": "1348", "DIVISLAB": "10940", "BRITANNIA": "547",
+    "BAJAJ-AUTO": "16669", "HINDUNILVR": "1394", "SBILIFE": "21808", "HDFCLIFE": "467",
+    "BEL": "383", "TRENT": "1964", "ADANIPORTS": "15083", "GRASIM": "1232",
+    "FEDERALBNK": "1023", "PNB": "10666", "BANKBARODA": "4668", "CANBK": "10794",
+    "VEDL": "3063", "DLF": "14732", "IRCTC": "13611", "DIXON": "21614",
+    "POLYCAB": "9590", "ZOMATO": "5097", "PERSISTENT": "20302",
+}
+
+
+def is_angel_live() -> bool:
+    """True only when this browser session has successfully logged into Angel."""
+    try:
+        return st.session_state.get("_angel_api") is not None
+    except Exception:
+        return False
+
+
+def ensure_angel_token_map() -> dict:
+    """Merge seed tokens + any searched tokens into session map."""
+    mp = dict(st.session_state.get("_angel_token_map") or {})
+    for k, v in ANGEL_NSE_TOKEN_SEED.items():
+        mp.setdefault(k.upper(), str(v))
+        mp.setdefault(f"{k.upper()}-EQ", str(v))
+    st.session_state["_angel_token_map"] = mp
+    return mp
+
+
+def angel_live_banner():
+    """Show global mode: Angel live vs scan/Yahoo-NSE."""
+    if is_angel_live():
+        st.success(
+            "🏦 **ANGEL LIVE MODE** — prices on this session prefer Angel One LTP. "
+            "Strategies use the last scan for signals; **Current Price** updates from Angel when token is known. "
+            "Disconnect on Broker page to return to Yahoo/NSE."
+        )
+    else:
+        st.caption(
+            "📡 **Scan / Yahoo / NSE mode** — open **Broker**, enter password, Connect for Angel live prices everywhere."
+        )
+
+
+def recommendation_stock_dropdown(
+    label: str = "Pick recommendation",
+    key: str = "rec_dd",
+    results=None,
+):
+    """Dropdown of current scan recommendations (BUY/WATCH first)."""
+    try:
+        df = results if results is not None else st.session_state.get("results")
+        if df is None or getattr(df, "empty", True):
+            return st.selectbox(label, ["— no scan data —"], key=key)
+        x = df.copy()
+        if "Stock" not in x.columns and "Symbol" in x.columns:
+            x["Stock"] = x["Symbol"]
+        if "Stock" not in x.columns:
+            return st.selectbox(label, ["— no symbols —"], key=key)
+        # Prefer BUY then high score
+        if "Call" in x.columns:
+            buy = x[x["Call"].astype(str).str.upper().eq("BUY")]
+            rest = x[~x["Call"].astype(str).str.upper().eq("BUY")]
+            x = pd.concat([buy, rest], ignore_index=True)
+        opts = []
+        for _, r in x.head(80).iterrows():
+            sym = str(r.get("Stock") or r.get("Symbol") or "").upper()
+            call = str(r.get("Call") or "")
+            pred = r.get("Prediction") or r.get("Score") or ""
+            px = r.get("Current Price") or r.get("Price") or ""
+            opts.append(f"{sym} · {call} · score {pred} · ₹{px}")
+        if not opts:
+            opts = ["— empty —"]
+        return st.selectbox(label, opts, key=key)
+    except Exception:
+        return st.selectbox(label, ["— error —"], key=key)
+
+
+
+def angel_get_candles(symboltoken: str, tradingsymbol: str = "", interval: str = "ONE_DAY", days: int = 180) -> pd.DataFrame:
+    """
+    Angel historic candles → OHLC DataFrame.
+    interval: ONE_MINUTE, FIVE_MINUTE, FIFTEEN_MINUTE, ONE_HOUR, ONE_DAY
+    """
+    api, err = angel_login()
+    if api is None:
+        return pd.DataFrame()
+    try:
+        from datetime import timedelta
+        end = india_now()
+        start = end - timedelta(days=int(days))
+        params = {
+            "exchange": "NSE",
+            "symboltoken": str(symboltoken),
+            "interval": interval,
+            "fromdate": start.strftime("%Y-%m-%d %H:%M"),
+            "todate": end.strftime("%Y-%m-%d %H:%M"),
+        }
+        raw = None
+        if hasattr(api, "getCandleData"):
+            raw = api.getCandleData(params)
+        elif hasattr(api, "candleData"):
+            raw = api.candleData(params)
+        data = (raw or {}).get("data") if isinstance(raw, dict) else raw
+        if not data:
+            return pd.DataFrame()
+        # Angel format: [timestamp, open, high, low, close, volume]
+        rows = []
+        for item in data:
+            try:
+                if isinstance(item, (list, tuple)) and len(item) >= 5:
+                    rows.append({
+                        "Date": pd.to_datetime(item[0]),
+                        "Open": float(item[1]),
+                        "High": float(item[2]),
+                        "Low": float(item[3]),
+                        "Close": float(item[4]),
+                        "Volume": float(item[5]) if len(item) > 5 else 0,
+                    })
+                elif isinstance(item, dict):
+                    rows.append({
+                        "Date": pd.to_datetime(item.get("time") or item.get("datetime") or item.get("date")),
+                        "Open": float(item.get("open")),
+                        "High": float(item.get("high")),
+                        "Low": float(item.get("low")),
+                        "Close": float(item.get("close")),
+                        "Volume": float(item.get("volume") or 0),
+                    })
+            except Exception:
+                continue
+        if not rows:
+            return pd.DataFrame()
+        df = pd.DataFrame(rows).dropna(subset=["Close"])
+        df = df.set_index("Date").sort_index()
+        return df
+    except Exception:
+        return pd.DataFrame()
+
+
+
+def analyse_one(symbol: str, df: pd.DataFrame) -> dict | None:
+    """Lightweight predictor for Angel live path (EMA/RSI structure)."""
+    try:
+        if df is None or df.empty or len(df) < 40:
+            return None
+        d = df.copy()
+        for c in ("Open", "High", "Low", "Close"):
+            if c not in d.columns:
+                return None
+            d[c] = pd.to_numeric(d[c], errors="coerce")
+        d = d.dropna(subset=["Close"])
+        if len(d) < 40:
+            return None
+        c = d["Close"]
+        price = float(c.iloc[-1])
+        if price <= 0:
+            return None
+        ema20 = float(c.ewm(span=20, adjust=False).mean().iloc[-1])
+        ema50 = float(c.ewm(span=50, adjust=False).mean().iloc[-1])
+        delta = c.diff()
+        up = delta.clip(lower=0).rolling(14).mean()
+        down = (-delta.clip(upper=0)).rolling(14).mean()
+        rs = up / down.replace(0, pd.NA)
+        rsi = float((100 - (100 / (1 + rs))).iloc[-1])
+        score = 50.0
+        reasons = []
+        if price > ema20 > ema50:
+            score += 18
+            reasons.append("Price>EMA20>EMA50 trend up")
+        elif price < ema20 < ema50:
+            score -= 12
+            reasons.append("Price<EMA20<EMA50 trend down")
+        if rsi < 30:
+            score += 12
+            reasons.append(f"RSI oversold {rsi:.0f}")
+        elif rsi > 70:
+            score -= 10
+            reasons.append(f"RSI overbought {rsi:.0f}")
+        elif 45 <= rsi <= 60:
+            score += 6
+            reasons.append(f"RSI mid {rsi:.0f}")
+        hi = float(d["High"].tail(20).max())
+        lo = float(d["Low"].tail(20).min())
+        if price >= hi * 0.98:
+            score += 5
+            reasons.append("Near 20d high")
+        if price <= lo * 1.02:
+            score += 5
+            reasons.append("Near 20d low support")
+        score = max(0, min(99, score))
+        if score >= 70 and price > ema20:
+            call = "BUY"
+        elif score <= 35:
+            call = "SELL"
+        else:
+            call = "WATCH"
+        risk = 2.0 if call == "BUY" else 2.5
+        target = price * (1.04 if call == "BUY" else 0.97)
+        stop = price * (0.98 if call == "BUY" else 1.02)
+        return {
+            "Stock": str(symbol).upper(),
+            "Symbol": f"{str(symbol).upper()}.NS",
+            "Price": round(price, 2),
+            "Call": call,
+            "Prediction": round(score, 0),
+            "Target": round(target, 2),
+            "Stop Loss": round(stop, 2),
+            "Risk %": risk,
+            "Risk Level": "LOW" if risk <= 2 else "MEDIUM",
+            "RSI": round(rsi, 1),
+            "EMA20": round(ema20, 2),
+            "EMA50": round(ema50, 2),
+            "Reason": "; ".join(reasons[:6]) or "Structure check",
+            "Technical Reasons": "; ".join(reasons),
+            "Hold Days": 15,
+        }
+    except Exception:
+        return None
+
+
+def run_angel_live_predictions(max_stocks: int = 40) -> pd.DataFrame:
+    """
+    When Angel is logged in: build predictions from Angel candles + LTP (no Scan button).
+    Falls back to Yahoo history if Angel candles empty for a symbol.
+    Saves angel_live_predictions.csv and angel_vs_yahoo_compare.csv
+    """
+    if not is_angel_live():
+        return pd.DataFrame()
+    ensure_angel_token_map()
+    mp = st.session_state.get("_angel_token_map") or {}
+    # Unique base symbols from seed map
+    symbols = []
+    seen = set()
+    for k, tok in list(ANGEL_NSE_TOKEN_SEED.items()) + [(k, v) for k, v in mp.items() if not str(k).endswith("-EQ")]:
+        sym = str(k).upper().replace("-EQ", "").replace(".NS", "")
+        if sym in seen or not sym or len(sym) > 20:
+            continue
+        seen.add(sym)
+        symbols.append((sym, str(mp.get(sym) or mp.get(f"{sym}-EQ") or ANGEL_NSE_TOKEN_SEED.get(sym) or tok)))
+        if len(symbols) >= max_stocks:
+            break
+
+    rows = []
+    compare = []
+    for sym, token in symbols:
+        try:
+            # Angel LTP
+            aq = angel_get_ltp("NSE", f"{sym}-EQ", token)
+            angel_px = float(aq["ltp"]) if aq.get("ok") and aq.get("ltp") else None
+
+            # Yahoo/NSE quote for comparison
+            y_px = None
+            y_src = ""
+            try:
+                # temporarily ignore angel for comparison snapshot
+                yq = {}
+                # direct NSE/Yahoo without angel: call internal path by clearing flag briefly
+                _api = st.session_state.get("_angel_api")
+                st.session_state["_angel_api"] = None
+                try:
+                    yq = best_live_quote(sym) or {}
+                finally:
+                    st.session_state["_angel_api"] = _api
+                y_px = safe_float(yq.get("price"))
+                y_src = str(yq.get("source") or "NSE/Yahoo")
+            except Exception:
+                pass
+
+            # History: Angel candles first, else Yahoo
+            df = angel_get_candles(token, f"{sym}-EQ", "ONE_DAY", days=200)
+            hist_src = "ANGEL_CANDLES"
+            if df is None or df.empty or len(df) < 40:
+                try:
+                    df = stock_history(sym, period="1y", interval="1d")
+                    hist_src = "YAHOO_HISTORY_FALLBACK"
+                except Exception:
+                    try:
+                        import yfinance as yf
+                        df = yf.Ticker(f"{sym}.NS").history(period="1y", auto_adjust=True)
+                        hist_src = "YAHOO_HISTORY_FALLBACK"
+                    except Exception:
+                        df = pd.DataFrame()
+                        hist_src = "NONE"
+
+            rec = None
+            if df is not None and not df.empty and len(df) >= 40:
+                try:
+                    rec = analyse_one(sym, df)
+                except Exception:
+                    rec = None
+            if not rec:
+                # minimal row from LTP only
+                if angel_px:
+                    rec = {
+                        "Stock": sym,
+                        "Symbol": f"{sym}.NS",
+                        "Price": angel_px,
+                        "Call": "WATCH",
+                        "Prediction": 50,
+                        "Target": round(angel_px * 1.03, 2),
+                        "Stop Loss": round(angel_px * 0.98, 2),
+                        "Reason": "Angel LTP only — history thin",
+                        "Risk Level": "MEDIUM",
+                    }
+                else:
+                    continue
+
+            # Overlay Angel LTP
+            if angel_px:
+                rec["Current Price"] = angel_px
+                rec["Price"] = angel_px
+                rec["Live Source"] = "ANGEL_ONE_LIVE"
+            else:
+                rec["Live Source"] = hist_src
+            rec["History Source"] = hist_src
+            rec["Angel Token"] = token
+            rec["Scan Source"] = "ANGEL_LIVE_AUTO"
+            rec["Prediction Date"] = india_now().strftime("%Y-%m-%d %H:%M")
+
+            # Strategy tags (lightweight)
+            reasons = str(rec.get("Reason") or "") + " " + str(rec.get("Technical Reasons") or "")
+            tags = []
+            call = str(rec.get("Call") or "").upper()
+            score = safe_float(rec.get("Prediction"), 0)
+            if call == "BUY" and score >= 75:
+                tags.append("Sure / High conviction")
+            if call == "BUY":
+                tags.append("Swing BUY candidate")
+            if "RSI" in reasons.upper() or safe_float(rec.get("RSI"), 50) < 35:
+                tags.append("RSI interest")
+            if score >= 65:
+                tags.append("Strategy Lab watch")
+            rec["Strategies Matched"] = ", ".join(tags) if tags else "General watch"
+            rec["Experience Trader"] = (
+                f"{'Prefer BUY zone' if call == 'BUY' else 'Wait / watch'}; "
+                f"Angel LTP ₹{angel_px or '—'}; "
+                f"score {score}; "
+                f"risk {rec.get('Risk Level')}; "
+                f"history={hist_src}. "
+                f"Use SL {rec.get('Stop Loss')} · target {rec.get('Target')}."
+            )
+            rows.append(rec)
+
+            compare.append({
+                "Stock": sym,
+                "Angel LTP": angel_px,
+                "Yahoo/NSE LTP": y_px,
+                "Diff ₹": round((angel_px or 0) - (y_px or 0), 2) if angel_px and y_px else None,
+                "Diff %": round(((angel_px or 0) - (y_px or 0)) / (y_px or 1) * 100, 3) if angel_px and y_px else None,
+                "History Source": hist_src,
+                "Token": token,
+                "Updated": india_now().strftime("%Y-%m-%d %H:%M:%S"),
+            })
+        except Exception as e:
+            compare.append({"Stock": sym, "Error": str(e)[:120]})
+            continue
+
+    out = pd.DataFrame(rows)
+    cmp_df = pd.DataFrame(compare)
+    try:
+        if not out.empty:
+            out.to_csv(APP_DIR / "angel_live_predictions.csv", index=False)
+            st.session_state["angel_live_predictions"] = out
+            # Also feed main results so other tabs see Angel-based predictions
+            st.session_state["results"] = out
+            st.session_state["_scan_source_file"] = "angel_live_predictions.csv"
+            st.session_state["_scan_done_msg"] = (
+                f"ANGEL LIVE predictions · **{len(out)}** stocks · {india_now().strftime('%H:%M IST')} · no Scan button used"
+            )
+        if not cmp_df.empty:
+            cmp_df.to_csv(APP_DIR / "angel_vs_yahoo_compare.csv", index=False)
+            st.session_state["angel_vs_yahoo"] = cmp_df
+    except Exception:
+        pass
+    return out
+
+
+def show_angel_live_prediction_desk():
+    """UI: auto predictions from Angel after login + compare table + trader notes."""
+    st.markdown("### 🏦 Angel Live Predictions (no Scan button)")
+    st.caption(
+        "After Angel login, predictions are built from **Angel LTP + candles** (Yahoo history only if Angel candles missing). "
+        "Stored in `angel_live_predictions.csv` and `angel_vs_yahoo_compare.csv` for comparison."
+    )
+    if not is_angel_live():
+        st.warning("Not logged in — using past scan / Yahoo-NSE only. Enter password + Connect above.")
+        return
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        n = st.number_input("Max stocks", 10, 80, 35, key="angel_pred_n")
+    with c2:
+        auto = st.checkbox("Auto-run when opening this page", value=True, key="angel_pred_auto")
+    with c3:
+        run_now = st.button("🔄 Run Angel predictions now", type="primary", key="angel_pred_run")
+
+    need = run_now or (
+        auto and not st.session_state.get("_angel_pred_done_session")
+    )
+    if need:
+        with st.spinner("Angel live: LTP + history + strategy tags…"):
+            out = run_angel_live_predictions(max_stocks=int(n))
+        st.session_state["_angel_pred_done_session"] = True
+        if out is None or out.empty:
+            st.error("No Angel predictions (check package login, market hours, or tokens).")
+        else:
+            st.success(f"Stored **{len(out)}** Angel predictions · fed into app results for other tabs.")
+
+    out = st.session_state.get("angel_live_predictions")
+    if out is None:
+        try:
+            fp = APP_DIR / "angel_live_predictions.csv"
+            if fp.exists():
+                out = pd.read_csv(fp)
+                st.session_state["angel_live_predictions"] = out
+        except Exception:
+            out = None
+    if out is not None and not getattr(out, "empty", True):
+        st.markdown("#### Predictions (Angel-based)")
+        cols = [c for c in [
+            "Stock", "Call", "Prediction", "Current Price", "Price", "Target", "Stop Loss",
+            "Strategies Matched", "Experience Trader", "Live Source", "History Source", "Risk Level",
+        ] if c in out.columns]
+        st.dataframe(out[cols] if cols else out, use_container_width=True, hide_index=True)
+        recommendation_stock_dropdown("Jump to recommendation", key="dd_angel_pred", results=out)
+
+    cmp_df = st.session_state.get("angel_vs_yahoo")
+    if cmp_df is None:
+        try:
+            fp = APP_DIR / "angel_vs_yahoo_compare.csv"
+            if fp.exists():
+                cmp_df = pd.read_csv(fp)
+        except Exception:
+            cmp_df = None
+    if cmp_df is not None and not getattr(cmp_df, "empty", True):
+        st.markdown("#### Angel LTP vs Yahoo/NSE (compare)")
+        st.dataframe(cmp_df, use_container_width=True, hide_index=True)
+
+    st.caption(
+        "Main goal = **stock prediction**. Strategy tags are guidance; Experience Trader is rule-based commentary from score/risk/LTP, not a human broker."
+    )
+
 
 def _angel_secrets() -> dict:
     """
@@ -20478,6 +20933,14 @@ def angel_place_order(
 def show_broker_angel_page():
     """Connect Angel One + test + optional real order."""
     st.title("🏦 Broker · Angel One SmartAPI")
+    try:
+        angel_live_banner()
+        recommendation_stock_dropdown(
+            "Recommendations (from last scan) — pick one",
+            key="dd_broker_rec",
+        )
+    except Exception:
+        pass
     st.caption(
         "API key + client code + TOTP stay in Streamlit Secrets. "
         "**Only your password** is needed here to turn on Angel live. "
@@ -20526,10 +20989,15 @@ def show_broker_angel_page():
             st.success("Logged in to Angel One SmartAPI — live feed unlocked for this session.")
             # Seed RELIANCE token for live tests
             try:
-                mp = dict(st.session_state.get("_angel_token_map") or {})
-                mp.setdefault("RELIANCE", "2885")
-                mp.setdefault("RELIANCE-EQ", "2885")
-                st.session_state["_angel_token_map"] = mp
+                ensure_angel_token_map()
+                # Auto predictions — no Scan button required
+                try:
+                    with st.spinner("Building Angel live predictions…"):
+                        run_angel_live_predictions(max_stocks=30)
+                    st.session_state["_angel_pred_done_session"] = True
+                except Exception as _rp:
+                    st.caption(f"Auto predict: {_rp}")
+                mp = st.session_state.get("_angel_token_map") or {}
                 demo = angel_get_ltp("NSE", "RELIANCE-EQ", "2885")
                 if demo.get("ok"):
                     st.success(f"Angel live sample: RELIANCE-EQ **₹{demo['ltp']:,.2f}** · `{demo.get('source')}`")
@@ -20590,6 +21058,12 @@ def show_broker_angel_page():
                     st.write(res.get("raw"))
                 else:
                     st.error(res.get("error") or res)
+
+    st.divider()
+    try:
+        show_angel_live_prediction_desk()
+    except Exception as _apd:
+        st.caption(f"Angel prediction desk: {_apd}")
 
     st.divider()
     st.markdown("### 📡 Live feed test (Angel One)")
@@ -31371,6 +31845,22 @@ except Exception:
 # Fixed header (no sidebar)
 try:
     _hdr_scan = render_header_nav()
+    try:
+        angel_live_banner()
+    except Exception:
+        pass
+    # Auto-refresh scan table prices from Angel when live
+    try:
+        if is_angel_live() and st.session_state.get("results") is not None:
+            if not st.session_state.get("_angel_price_tick") or (
+                __import__("time").time() - float(st.session_state.get("_angel_price_tick") or 0)
+            ) > 15:
+                st.session_state.results = update_results_with_live_prices(
+                    st.session_state.results, max_stocks=40
+                )
+                st.session_state["_angel_price_tick"] = __import__("time").time()
+    except Exception:
+        pass
     if _hdr_scan:
         scan = True
 except Exception as _hdr_err:
