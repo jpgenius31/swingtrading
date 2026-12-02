@@ -20645,7 +20645,10 @@ def run_angel_live_predictions(max_stocks: int = 40) -> pd.DataFrame:
             rec["History Source"] = hist_src
             rec["Angel Token"] = token
             rec["Scan Source"] = "ANGEL_LIVE_AUTO"
+            rec["Call Source"] = "Angel Live"
+            rec["Strategy"] = f"Angel Live {call}"
             rec["Prediction Date"] = india_now().strftime("%Y-%m-%d %H:%M")
+            rec["Saved At"] = india_now().strftime("%Y-%m-%d %H:%M:%S IST")
 
             # Strategy tags (lightweight)
             reasons = str(rec.get("Reason") or "") + " " + str(rec.get("Technical Reasons") or "")
@@ -20691,12 +20694,24 @@ def run_angel_live_predictions(max_stocks: int = 40) -> pd.DataFrame:
         if not out.empty:
             out.to_csv(APP_DIR / "angel_live_predictions.csv", index=False)
             st.session_state["angel_live_predictions"] = out
-            # Also feed main results so other tabs see Angel-based predictions
             st.session_state["results"] = out
             st.session_state["_scan_source_file"] = "angel_live_predictions.csv"
             st.session_state["_scan_done_msg"] = (
                 f"ANGEL LIVE predictions · **{len(out)}** stocks · {india_now().strftime('%H:%M IST')} · no Scan button used"
             )
+            # Append dated history so past Angel scans can be reviewed
+            try:
+                hist_path = APP_DIR / "angel_live_history.csv"
+                out_h = out.copy()
+                out_h["Snapshot Time"] = india_now().strftime("%Y-%m-%d %H:%M:%S IST")
+                if hist_path.exists():
+                    old_h = pd.read_csv(hist_path)
+                    pd.concat([old_h, out_h], ignore_index=True).to_csv(hist_path, index=False)
+                else:
+                    out_h.to_csv(hist_path, index=False)
+                st.session_state["angel_live_history_path"] = str(hist_path)
+            except Exception:
+                pass
         if not cmp_df.empty:
             cmp_df.to_csv(APP_DIR / "angel_vs_yahoo_compare.csv", index=False)
             st.session_state["angel_vs_yahoo"] = cmp_df
@@ -20709,8 +20724,9 @@ def show_angel_live_prediction_desk():
     """UI: auto predictions from Angel after login + compare table + trader notes."""
     st.markdown("### 🏦 Angel Live Predictions (no Scan button)")
     st.caption(
-        "After Angel login, predictions are built from **Angel LTP + candles** (Yahoo history only if Angel candles missing). "
-        "Stored in `angel_live_predictions.csv` and `angel_vs_yahoo_compare.csv` for comparison."
+        "Angel LTP + candles (Yahoo history only if Angel candles missing). "
+        "Current: `angel_live_predictions.csv` · Compare: `angel_vs_yahoo_compare.csv` · "
+        "Past snapshots: `angel_live_history.csv` (date & time on every run)."
     )
     if not is_angel_live():
         st.warning("Not logged in — using past scan / Yahoo-NSE only. Enter password + Connect above.")
@@ -20765,8 +20781,29 @@ def show_angel_live_prediction_desk():
         st.markdown("#### Angel LTP vs Yahoo/NSE (compare)")
         st.dataframe(cmp_df, use_container_width=True, hide_index=True)
 
+    st.markdown("#### Past Angel scans (by date / time)")
+    try:
+        hp = APP_DIR / "angel_live_history.csv"
+        if hp.exists():
+            hdf = pd.read_csv(hp)
+            if "Snapshot Time" in hdf.columns:
+                snaps = sorted(hdf["Snapshot Time"].astype(str).unique().tolist(), reverse=True)
+                pick_snap = st.selectbox("Snapshot", snaps, key="angel_hist_snap")
+                view_h = hdf[hdf["Snapshot Time"].astype(str) == pick_snap]
+                st.caption(f"{len(view_h)} rows in this snapshot")
+                show_cols = [c for c in ["Stock", "Call", "Prediction", "Current Price", "Target", "Stop Loss",
+                                         "Strategy", "Call Source", "Live Source", "Experience Trader"] if c in view_h.columns]
+                st.dataframe(view_h[show_cols] if show_cols else view_h, use_container_width=True, hide_index=True)
+            else:
+                st.dataframe(hdf.tail(100), use_container_width=True, hide_index=True)
+        else:
+            st.info("No past Angel history yet — run predictions once after login.")
+    except Exception as _he:
+        st.caption(f"History: {_he}")
+
     st.caption(
-        "Main goal = **stock prediction**. Strategy tags are guidance; Experience Trader is rule-based commentary from score/risk/LTP, not a human broker."
+        "Main goal = **stock prediction**. Strategy tags = Angel Live (not GitHub Scan). "
+        "Experience Trader is rule-based from score/risk/LTP."
     )
 
 
@@ -31878,6 +31915,33 @@ try:
     _hdr_scan = render_header_nav()
     try:
         angel_live_banner()
+    except Exception:
+        pass
+    try:
+        if is_angel_live():
+            ensure_angel_token_map()
+            _mp = st.session_state.get("_angel_token_map") or {}
+            _syms = sorted({str(k).upper().replace("-EQ", "") for k in list(ANGEL_NSE_TOKEN_SEED.keys())})
+            _hc1, _hc2, _hc3, _hc4 = st.columns([2, 2, 1, 1])
+            with _hc1:
+                _fq = st.text_input("Angel symbol search", key="hdr_angel_fuzzy", placeholder="reli, tcs…", label_visibility="collapsed")
+            _filt = [s for s in _syms if not _fq or _fq.upper() in s][:50] or _syms[:30]
+            with _hc2:
+                _pk = st.selectbox("Angel symbol", _filt, key="hdr_angel_pick", label_visibility="collapsed")
+            with _hc3:
+                if st.button("LTP", key="hdr_angel_ltp", use_container_width=True) and _pk:
+                    _tok = _mp.get(_pk) or ANGEL_NSE_TOKEN_SEED.get(_pk)
+                    if _tok:
+                        _r = angel_get_ltp("NSE", f"{_pk}-EQ", str(_tok))
+                        if _r.get("ok"):
+                            st.session_state["_angel_last_ltp"] = _r
+                            st.session_state["_hdr_angel_ltp_msg"] = f"{_pk} ₹{_r['ltp']}"
+            with _hc4:
+                if st.button("Broker", key="hdr_to_broker", use_container_width=True):
+                    st.session_state.page = "Broker Angel"
+                    st.rerun()
+            if st.session_state.get("_hdr_angel_ltp_msg"):
+                st.caption(f"Angel LTP: **{st.session_state['_hdr_angel_ltp_msg']}** · ANGEL_ONE_LIVE")
     except Exception:
         pass
     # Auto-refresh scan table prices from Angel when live
