@@ -1,8 +1,6 @@
 name: Strategy 915
 
-# STRICT: only the open-window job. One cron so GitHub is less likely to skip it.
-# 09:12 IST = 03:42 UTC (start early — GitHub often delays 5–20 min)
-# 09:16 IST = 03:46 UTC (second try still inside / near window)
+# 09:12 IST = 03:42 UTC · 09:16 IST = 03:46 UTC
 on:
   schedule:
     - cron: "42 3 * * 1-5"
@@ -27,38 +25,79 @@ jobs:
           fetch-depth: 0
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
+
       - name: Install deps
         run: |
           pip install --upgrade pip
           pip install pandas numpy yfinance requests
+
       - name: Run 9:15 strategy
         continue-on-error: true
         run: |
           set +e
-          python scan_job.py --915 --limit 20 --915-list both
-          echo "exit=$?"
+          python scan_job.py --915 --limit 25 --915-list both
+          echo "scan_job exit=$?"
           exit 0
-      - name: Ensure files
+
+      - name: Force stamp meta + heartbeat (even if 0 signals)
         run: |
-          test -f strategy_915_candle_meta.json || echo '{"rows":0,"ok":false}' > strategy_915_candle_meta.json
-          test -f strategy_915_candle_live.csv || echo "Stock,Signal,Result" > strategy_915_candle_live.csv
-          date -u +%Y-%m-%dT%H:%MZ > last_915_heartbeat.txt
-          ls -la strategy_915_candle_*.csv strategy_915_candle_meta.json 2>/dev/null || true
-      - name: Commit and push (retry)
+          python3 << 'PY'
+          import json
+          from datetime import datetime, timezone, timedelta
+          IST = timezone(timedelta(hours=5, minutes=30))
+          now = datetime.now(IST).strftime("%Y-%m-%d %H:%M:%S IST")
+          # Always refresh meta so the app knows the job ran today
+          meta = {
+              "rows": 0,
+              "ok": True,
+              "saved_at_ist": now,
+              "source": "scan_job.py --915 / GitHub Actions",
+              "list_mode": "both",
+              "note": "Timestamp forced every run. rows updated if CSV has data.",
+          }
+          try:
+              import pandas as pd
+              from pathlib import Path
+              live = Path("strategy_915_candle_live.csv")
+              if live.exists():
+                  df = pd.read_csv(live)
+                  meta["rows"] = int(len(df))
+                  meta["ok"] = len(df) > 0
+          except Exception as e:
+              meta["note"] = f"stamp ok; csv read: {e}"
+          Path = __import__("pathlib").Path
+          Path("strategy_915_candle_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+          Path("last_915_heartbeat.txt").write_text(now + "\n", encoding="utf-8")
+          print("meta:", meta)
+          PY
+          ls -la strategy_915_candle_*.csv strategy_915_candle_meta.json last_915_heartbeat.txt 2>/dev/null || true
+          wc -l strategy_915_candle_live.csv 2>/dev/null || true
+
+      - name: Commit and push (always try)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote set-url origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
-          git add strategy_915_candle_live.csv strategy_915_candle_past.csv strategy_915_candle_meta.json strategy_915_money_summary.json nse_top_gainers_cache.csv nse_top_losers_cache.csv nse_gainers_losers_meta.json last_915_heartbeat.txt 2>/dev/null || true
-          if git diff --staged --quiet; then
-            echo "No 915 file changes"
-            exit 0
-          fi
-          git commit -m "chore: 9:15 strategy $(date -u +%Y-%m-%dT%H:%MZ)" || true
+
+          git add -f \
+            strategy_915_candle_live.csv \
+            strategy_915_candle_past.csv \
+            strategy_915_candle_meta.json \
+            strategy_915_money_summary.json \
+            nse_top_gainers_cache.csv \
+            nse_top_losers_cache.csv \
+            nse_gainers_losers_meta.json \
+            last_915_heartbeat.txt \
+            2>/dev/null || true
+
+          git status
+          git commit -m "chore: 9:15 strategy $(date -u +%Y-%m-%dT%H:%MZ)" || echo "commit skipped (no changes?)"
+
           for i in 1 2 3 4 5 6; do
             git fetch origin main
             if git pull --rebase origin main; then
