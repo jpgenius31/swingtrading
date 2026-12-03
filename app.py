@@ -2047,6 +2047,23 @@ def aggregate_stocks_unique_strategies(df: pd.DataFrame) -> pd.DataFrame:
                 sl = safe_float(rr.get("Stop Loss"), sl)
                 break
         side = str(first.get("Side", first.get("Call", "BUY"))).upper()
+        # Prefer Angel labels when live / angel source
+        if not strats:
+            src = str(first.get("Call Source") or first.get("Scan Source") or first.get("Strategy") or "")
+            if "angel" in src.lower() or (str(first.get("Live Source") or "").upper().startswith("ANGEL")):
+                strats = [f"Angel Live {side}"]
+            elif str(first.get("Strategy") or "").strip():
+                strats = [str(first.get("Strategy"))]
+            else:
+                strats = ["Scan BUY" if side == "BUY" else f"Scan {side}"]
+        # Live price refresh from Angel when connected
+        try:
+            if is_angel_live():
+                _lq = live_quote(stock)
+                if _lq and _lq.get("price"):
+                    live = float(_lq["price"])
+        except Exception:
+            pass
         rows.append({
             "Stock": stock,
             "Side": side if side in ("BUY", "SELL", "HOLD") else "BUY",
@@ -2176,6 +2193,16 @@ def render_unique_strategy_stock_cards(df: pd.DataFrame, max_cards: int = 12, ke
         )
         with st.expander(f"📈 Chart — {stock}", expanded=False):
             try:
+                # Prefer Angel LTP overlay when live
+                live_note = ""
+                try:
+                    if is_angel_live():
+                        q = live_quote(clean_symbol(stock))
+                        if q and q.get("price") and str(q.get("source", "")).upper().startswith("ANGEL"):
+                            live_note = f" · Angel LTP ₹{float(q['price']):,.2f}"
+                            price = float(q["price"])
+                except Exception:
+                    pass
                 raw = stock_history(clean_symbol(stock), interval="1d")
                 if raw is not None and not raw.empty:
                     try:
@@ -2186,16 +2213,19 @@ def render_unique_strategy_stock_cards(df: pd.DataFrame, max_cards: int = 12, ke
                         plotted = raw
                     fig = build_full_plotly_chart(
                         plotted,
-                        title=f"{name} ({stock})",
+                        title=f"{name} ({stock}){live_note}",
                         target=tgt,
                         stop_loss=sl,
                         height=480,
                         show_rsi=True,
                     )
                     if fig is not None:
-                        st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+                        _ck = f"usc_chart_{key_prefix}_{stock}".replace(" ", "_").replace(".", "_")
+                        st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key=_ck)
                     else:
                         st.caption("Chart could not be built — try Analyse page.")
+                else:
+                    st.caption("No history for chart.")
             except Exception as e:
                 st.caption(f"Chart: {e}")
 
@@ -4549,7 +4579,7 @@ def show_chart_pattern_scanner(results: pd.DataFrame = None):
                     hit = hydrate_pattern_hit_charts(hit)
                 fig = _pattern_mini_chart(hit.get("df_tail"), hit, height=300, full=False)
                 if fig is not None:
-                    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": True})
+                    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": True}, key='plotly_auto_4565')
                 st.markdown(
                     f"**Timeframe:** `{hit.get('timeframe') or 'Daily'}` (`{hit.get('interval') or '1d'}`) · "
                     f"**Dates:** {hit.get('date_range') or '—'} · "
@@ -4661,7 +4691,7 @@ def show_chart_pattern_scanner(results: pd.DataFrame = None):
                             full_fig.update_layout(dragmode="drawline")
                         except Exception:
                             pass
-                        st.plotly_chart(full_fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+                        st.plotly_chart(full_fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_4677')
                     else:
                         st.warning("Chart data missing for this hit.")
                     pts = hit.get("points_abs") or hit.get("points") or []
@@ -5636,7 +5666,7 @@ def show_fii_dii_page():
                     font=dict(color="#e2e8f0", size=11), legend=dict(orientation="h"),
                     yaxis_title="Net ₹ Crore", title="FII / DII net flow",
                 )
-                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_5652')
             except Exception as e:
                 st.caption(f"Chart unavailable: {e}")
                 if show_cols:
@@ -6284,7 +6314,7 @@ def show_ai_command_dashboard():
                              color_discrete_sequence=["#22c55e", "#ef4444", "#f59e0b", "#64748b"])
                 fig.update_layout(margin=dict(l=10, r=10, t=10, b=10), height=280,
                                   paper_bgcolor="rgba(0,0,0,0)", font_color="#e2e8f0")
-                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_6300')
             except Exception:
                 st.write(mix)
         else:
@@ -6300,7 +6330,7 @@ def show_ai_command_dashboard():
                 fig2.update_layout(margin=dict(l=10, r=10, t=10, b=10), height=280,
                                    paper_bgcolor="rgba(0,0,0,0)", font_color="#e2e8f0",
                                    showlegend=False)
-                st.plotly_chart(fig2, use_container_width=True, config={"displayModeBar": False})
+                st.plotly_chart(fig2, use_container_width=True, config={"displayModeBar": False}, key='plotly_auto_6316')
             except Exception:
                 st.write(by)
         else:
@@ -7675,7 +7705,7 @@ def show_my_page(results: pd.DataFrame = None):
                     )])
                     fig.update_layout(height=320, margin=dict(l=8, r=8, t=24, b=8),
                                       xaxis_rangeslider_visible=False, title="NIFTY 50")
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, use_container_width=True, key='plotly_auto_7691')
             except Exception as e:
                 st.caption(f"Chart: {e}")
             return
@@ -7695,7 +7725,7 @@ def show_my_page(results: pd.DataFrame = None):
                                 low=df["Low"].tail(90), close=df["Close"].tail(90),
                             )])
                             fig.update_layout(height=360, xaxis_rangeslider_visible=False, title=sym)
-                            st.plotly_chart(fig, use_container_width=True)
+                            st.plotly_chart(fig, use_container_width=True, key='plotly_auto_7711')
                     except Exception as e:
                         st.caption(str(e))
             return
@@ -7836,7 +7866,7 @@ def show_watchlist_page():
                         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.9)",
                         font=dict(color="#e2e8f0", size=10),
                     )
-                    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+                    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_7852')
             except Exception:
                 pass
 
@@ -8747,7 +8777,7 @@ def render_strategy_915_930_panel(underlying_label: str, yf_symbol: str, spot: f
                 yaxis=dict(gridcolor="#1e293b"),
                 xaxis=dict(gridcolor="#1e293b", showticklabels=False),
             )
-            st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+            st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_8763')
         except Exception as ce:
             st.caption(f"Chart: {ce}")
     else:
@@ -10962,7 +10992,7 @@ def show_fo_market_pulse():
                     )],
                     showlegend=False,
                 )
-                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_10978')
             except Exception as e:
                 st.caption(f"Chart: {e}")
             cA, cB = st.columns(2)
@@ -11055,7 +11085,7 @@ def show_fo_market_pulse():
                     )],
                     showlegend=True,
                 )
-                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_11071')
         except Exception:
             pass
         strikes = p.get("strikes")
@@ -11100,7 +11130,7 @@ def show_fo_market_pulse():
                     xaxis=dict(tickangle=-35),
                     title=dict(text="SECTOR SCOPE", font=dict(size=16, color="#86efac")),
                 )
-                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_11116')
             except Exception as e:
                 st.caption(f"Bar chart: {e}")
 
@@ -12247,7 +12277,7 @@ def show_915_strategy_desk():
                             font_color="#e2e8f0",
                             margin=dict(l=10, r=10, t=40, b=10),
                         )
-                        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": True})
+                        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": True}, key='plotly_auto_12263')
                         with st.expander("OHLC table (1m)", expanded=False):
                             st.dataframe(d.tail(60), use_container_width=True, height=220)
                     except Exception as e:
@@ -12626,7 +12656,7 @@ def show_intraday_fo_desk():
                 paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.92)",
                 font=dict(color="#e2e8f0", size=11),
             )
-            st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+            st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_12642')
             try:
                 pats = detect_patterns(tail) if len(tail) >= 20 else []
             except Exception:
@@ -12886,7 +12916,7 @@ def show_intraday_fo_desk():
                 paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.9)",
                 font=dict(color="#e2e8f0"),
             )
-            st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+            st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_12902')
             try:
                 pats = detect_patterns(tail)
                 if pats:
@@ -13372,7 +13402,7 @@ def show_tool_iv():
                               xaxis_title="Strike", yaxis_title="IV %",
                               paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.9)",
                               font=dict(color="#e2e8f0"))
-            st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+            st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_13388')
     except Exception:
         pass
 
@@ -13555,7 +13585,7 @@ def show_tool_option_history():
     fig.update_layout(height=380, xaxis_rangeslider_visible=False, margin=dict(l=8, r=8, t=30, b=8),
                       title=f"{display_symbol(sym)} · daily", paper_bgcolor="rgba(0,0,0,0)",
                       plot_bgcolor="rgba(15,23,42,0.9)", font=dict(color="#e2e8f0"))
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_13571')
     exps = _option_expiries(sym)
     if exps:
         exp = st.selectbox("Overlay chain expiry", exps[:8], key="oh_exp")
@@ -13679,7 +13709,7 @@ def show_tool_candles():
             font=dict(color="#e2e8f0"),
             title=dict(text=f"{display_symbol(sym)} · candlestick names on chart", font=dict(size=13)),
         )
-        st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+        st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_13695')
     else:
         universe = list(NSE_STOCKS)[:40] if NSE_STOCKS else ["RELIANCE", "TCS", "INFY"]
         rows = []
@@ -13865,7 +13895,7 @@ def show_multi_timeframe(results: pd.DataFrame = None):
                 ))
                 fig.update_layout(height=300, margin=dict(l=0, r=0, t=10, b=0),
                                   xaxis_rangeslider_visible=False, paper_bgcolor="rgba(0,0,0,0)")
-                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG)
+                st.plotly_chart(fig, use_container_width=True, config=PLOTLY_DRAW_CONFIG, key='plotly_auto_13881')
             except Exception:
                 pass
         try:
@@ -15038,6 +15068,70 @@ def show_strategy_lab(results: pd.DataFrame):
 
         st.divider()
         st.subheader("📈 My Strategy — chart check (TradingView + analysis)")
+        st.markdown("##### All timeframes — My Strategy pattern check")
+        st.caption(
+            "Same rules on every TF: price lower-lows + RSI higher-lows. "
+            "When **Angel LIVE** is on, LTP for the symbol prefers Angel."
+        )
+        _tf_map = {
+            "1 minute": ("1m", "5d"),
+            "5 minute": ("5m", "1mo"),
+            "15 minute": ("15m", "1mo"),
+            "1 hour": ("60m", "3mo"),
+            "Daily": ("1d", "1y"),
+            "Weekly": ("1wk", "5y"),
+        }
+        _ms1, _ms2, _ms3 = st.columns([2, 2, 1])
+        with _ms1:
+            _my_sym = st.text_input("Symbol for multi-TF check", value="RELIANCE", key="my_mtf_sym")
+        with _ms2:
+            _my_tfs = st.multiselect(
+                "Timeframes",
+                list(_tf_map.keys()),
+                default=["Daily", "1 hour", "15 minute"],
+                key="my_mtf_tfs",
+            )
+        with _ms3:
+            st.write("")
+            _run_mtf = st.button("Check pattern", key="my_mtf_run", type="primary")
+        if _run_mtf and _my_sym:
+            try:
+                if is_angel_live():
+                    _q = live_quote(clean_symbol(_my_sym))
+                    if _q and _q.get("price"):
+                        st.info(
+                            f"Live: **{_my_sym.upper()}** ₹{float(_q['price']):,.2f} · "
+                            f"source=`{_q.get('source') or '—'}`"
+                        )
+            except Exception:
+                pass
+            for _tflab in _my_tfs:
+                _iv, _per = _tf_map[_tflab]
+                try:
+                    _raw = stock_history(clean_symbol(_my_sym), interval=_iv, period=_per)
+                    if _raw is None or getattr(_raw, "empty", True):
+                        st.caption(f"{_tflab}: no data")
+                        continue
+                    try:
+                        _pl = calculate_indicators(_raw)
+                    except Exception:
+                        _pl = _raw
+                    _fig = build_full_plotly_chart(
+                        _pl if _pl is not None else _raw,
+                        title=f"{_my_sym.upper()} · {_tflab} · My Strategy",
+                        height=360,
+                        show_rsi=True,
+                    )
+                    if _fig is not None:
+                        st.plotly_chart(
+                            _fig,
+                            use_container_width=True,
+                            config=PLOTLY_DRAW_CONFIG,
+                            key=f"my_mtf_{_my_sym}_{_tflab}".replace(" ", "_"),
+                        )
+                except Exception as _e:
+                    st.caption(f"{_tflab}: {_e}")
+
         st.markdown(
             """
 **How your pattern works (from Robust Hotels / Shiva Mills style):**
@@ -15176,7 +15270,7 @@ My Strategy is **price vs RSI divergence** — it also applies to **index future
                     lookback_lines=int(load_my_strategy_params().get("lookback", 90)),
                 )
                 if fig:
-                    st.plotly_chart(fig, use_container_width=True)
+                    st.plotly_chart(fig, use_container_width=True, key='plotly_auto_15192')
                 if ok:
                     st.success(f"**Bullish My Strategy bias on {ix}** → educational CALL bias after confirmation.")
                 else:
@@ -17850,7 +17944,7 @@ def show_tradingview_chart(symbol, title=None, height=620, target=None, stop_los
     )
 
     if fig is not None:
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key='plotly_auto_17866')
         st.caption(
             "RSI panel is always on. Tick **Show MyStrat lines** to see model blue lines "
             "(price lower-lows + RSI higher-lows). For freehand drawing use **TradingView (draw)**."
@@ -23954,6 +24048,7 @@ def show_interactive_chart_panel(symbol, result):
             "displayModeBar": True,
             "modeBarButtonsToAdd": ["drawline", "drawopenpath", "eraseshape"],
         },
+        key="plotly_draw_1",
     )
 
     if pats:
@@ -24516,7 +24611,7 @@ def show_stock(
     except Exception as e:
         st.caption(f"Interactive chart unavailable ({e}).")
         try:
-            st.plotly_chart(make_chart(result), use_container_width=True)
+            st.plotly_chart(make_chart(result), use_container_width=True, key='plotly_auto_24532')
         except Exception:
             pass
 
@@ -26812,7 +26907,7 @@ def show_index_page(index_key="NIFTY"):
 
     st.subheader("📈 Technical Chart (Candles + EMA + BB)")
     try:
-        st.plotly_chart(make_chart(result), use_container_width=True)
+        st.plotly_chart(make_chart(result), use_container_width=True, key='plotly_auto_26828')
     except Exception:
         st.caption("Technical chart unavailable.")
 
@@ -29238,7 +29333,7 @@ def show_sector_charts(sec: pd.DataFrame):
         xaxis_title=ycol,
         yaxis_title="",
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, key='plotly_auto_29254')
 
     # Combined overview
     if {"Sector Strength", "BUY %", "Avg_Risk"}.issubset(set(plot_df.columns)):
@@ -29268,7 +29363,7 @@ def show_sector_charts(sec: pd.DataFrame):
             yaxis_title="Sector Strength →",
             margin=dict(l=10, r=10, t=50, b=10),
         )
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, use_container_width=True, key='plotly_auto_29284')
 
 
 def show_sector_page(
