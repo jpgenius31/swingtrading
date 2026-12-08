@@ -42,6 +42,6 @@
     "Butterfly": 31
   },
   "stocks": 95,
-  "saved_at_ist": "2026-12-09 01:01:43 IST",
+  "saved_at_ist": "2026-12-09 03:25:45 IST",
   "source": "scan_job.run_all_pattern_scan_multi_tf"
 }
