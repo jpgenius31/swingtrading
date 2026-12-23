@@ -1,19 +1,19 @@
 {
-  "rows": 3789,
+  "rows": 3791,
   "pattern": "ALL",
   "timeframe": "ALL",
   "timeframes": {
     "15 Min": 773,
-    "1 Hour": 852,
+    "1 Hour": 853,
     "Daily": 825,
     "Weekly": 488,
-    "30 Min": 851
+    "30 Min": 852
   },
   "patterns_covered": 29,
   "counts": {
     "Double Top": 277,
     "Double Bottom": 263,
-    "Three Falling Peaks": 140,
+    "Three Falling Peaks": 142,
     "Head & Shoulders": 295,
     "Three Rising Valleys": 110,
     "Gartley": 30,
@@ -42,6 +42,6 @@
     "High & Tight Flag": 24
   },
   "stocks": 95,
-  "saved_at_ist": "2026-12-23 20:23:45 IST",
+  "saved_at_ist": "2026-12-23 22:42:51 IST",
   "source": "scan_job.run_all_pattern_scan_multi_tf"
 }
