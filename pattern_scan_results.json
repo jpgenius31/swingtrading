@@ -228,7 +228,7 @@
       [
         "A",
         44,
-        337.54370683997666
+        337.54367514046055
       ],
       [
         "B",
@@ -245,7 +245,7 @@
       [
         "A",
         44,
-        337.54370683997666
+        337.54367514046055
       ],
       [
         "B",
@@ -283,7 +283,7 @@
       [
         "A",
         44,
-        283.86612180761034
+        283.8660903898086
       ],
       [
         "B",
@@ -300,7 +300,7 @@
       [
         "A",
         44,
-        283.86612180761034
+        283.8660903898086
       ],
       [
         "B",
@@ -3763,7 +3763,7 @@
       [
         "P2",
         84,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "P3",
@@ -3780,7 +3780,7 @@
       [
         "P2",
         84,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "P3",
@@ -6885,7 +6885,7 @@
       [
         "P2",
         84,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "P3",
@@ -6902,7 +6902,7 @@
       [
         "P2",
         84,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "P3",
@@ -7371,7 +7371,7 @@
       [
         "T2",
         84,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "T3",
@@ -7388,7 +7388,7 @@
       [
         "T2",
         84,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "T3",
@@ -10760,7 +10760,7 @@
       [
         "A",
         54,
-        5847.339789280379
+        5847.340300905752
       ],
       [
         "B",
@@ -10777,7 +10777,7 @@
       [
         "A",
         54,
-        5847.339789280379
+        5847.340300905752
       ],
       [
         "B",
@@ -35150,7 +35150,7 @@
       [
         "P2",
         83,
-        421.52133155116553
+        421.5213005265801
       ],
       [
         "P3",
@@ -35167,7 +35167,7 @@
       [
         "P2",
         83,
-        421.52133155116553
+        421.5213005265801
       ],
       [
         "P3",
@@ -43282,6 +43282,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "NMDC",
+    "pattern": "Triple Top",
+    "direction": "BEARISH",
+    "fit": 83.0,
+    "points": [
+      [
+        "P1",
+        143,
+        65.94000244140625
+      ],
+      [
+        "P2",
+        144,
+        65.94000244140625
+      ],
+      [
+        "P3",
+        153,
+        65.33999633789062
+      ]
+    ],
+    "points_abs": [
+      [
+        "P1",
+        143,
+        65.94000244140625
+      ],
+      [
+        "P2",
+        144,
+        65.94000244140625
+      ],
+      [
+        "P3",
+        153,
+        65.33999633789062
+      ]
+    ],
+    "start_i": 143,
+    "end_i": 153,
+    "sessions": 10,
+    "sessions_ago": 6,
+    "date_range": "21-Dec-2026 \u2192 23-Dec-2026",
+    "entry": 64.55,
+    "stop": 66.6,
+    "target": 63.16,
+    "explain": "Triple top resistance ~\u20b965.9. Break \u20b964.6 confirms.",
+    "rules": "Three peaks at resistance; break below intervening lows.",
+    "timeframe": "1 Hour",
+    "interval": "1h",
+    "live": 65.25,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "HINDCOPPER",
     "pattern": "Three Falling Peaks",
     "direction": "BEARISH",
@@ -44528,116 +44583,6 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 222.8,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "NMDC",
-    "pattern": "Triple Top",
-    "direction": "BEARISH",
-    "fit": 82.0,
-    "points": [
-      [
-        "P1",
-        138,
-        66.75
-      ],
-      [
-        "P2",
-        143,
-        65.94000244140625
-      ],
-      [
-        "P3",
-        153,
-        65.33999633789062
-      ]
-    ],
-    "points_abs": [
-      [
-        "P1",
-        138,
-        66.75
-      ],
-      [
-        "P2",
-        143,
-        65.94000244140625
-      ],
-      [
-        "P3",
-        153,
-        65.33999633789062
-      ]
-    ],
-    "start_i": 138,
-    "end_i": 153,
-    "sessions": 15,
-    "sessions_ago": 6,
-    "date_range": "18-Dec-2026 \u2192 23-Dec-2026",
-    "entry": 64.55,
-    "stop": 67.42,
-    "target": 62.35,
-    "explain": "Triple top resistance ~\u20b966.8. Break \u20b964.6 confirms.",
-    "rules": "Three peaks at resistance; break below intervening lows.",
-    "timeframe": "1 Hour",
-    "interval": "1h",
-    "live": 65.25,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "NMDC",
-    "pattern": "Three Falling Peaks",
-    "direction": "BEARISH",
-    "fit": 82.0,
-    "points": [
-      [
-        "P1",
-        138,
-        66.75
-      ],
-      [
-        "P2",
-        143,
-        65.94000244140625
-      ],
-      [
-        "P3",
-        153,
-        65.33999633789062
-      ]
-    ],
-    "points_abs": [
-      [
-        "P1",
-        138,
-        66.75
-      ],
-      [
-        "P2",
-        143,
-        65.94000244140625
-      ],
-      [
-        "P3",
-        153,
-        65.33999633789062
-      ]
-    ],
-    "start_i": 138,
-    "end_i": 153,
-    "sessions": 15,
-    "sessions_ago": 6,
-    "date_range": "18-Dec-2026 \u2192 23-Dec-2026",
-    "entry": 64.55,
-    "stop": 67.42,
-    "target": 63.14,
-    "explain": "Three falling peaks \u20b966.8\u2192\u20b965.3. Break \u20b964.6 confirms supply.",
-    "rules": "Three lower highs (falling peaks) then break of recent low \u2014 bearish structure shift.",
-    "timeframe": "1 Hour",
-    "interval": "1h",
-    "live": 65.25,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -47464,7 +47409,7 @@
     "date_range": "16-Dec-2026 \u2192 23-Dec-2026",
     "entry": 64.55,
     "stop": 65.99,
-    "target": 64.09,
+    "target": 63.85,
     "explain": "Descending triangle \u2014 flat bottom ~\u20b964.6, falling highs. Sell break of bottom.",
     "rules": "Flat support, falling highs; sell break of flat bottom.",
     "timeframe": "1 Hour",
@@ -55671,7 +55616,7 @@
       [
         "P1",
         75,
-        460.2283348563681
+        460.2283035537184
       ],
       [
         "P2",
@@ -55688,7 +55633,7 @@
       [
         "P1",
         75,
-        460.2283348563681
+        460.2283035537184
       ],
       [
         "P2",
@@ -64101,14 +64046,14 @@
     "fit": 80,
     "points": [],
     "points_abs": [],
-    "start_i": 108,
+    "start_i": 120,
     "end_i": 152,
-    "sessions": 44,
+    "sessions": 32,
     "sessions_ago": 7,
     "date_range": "18-Dec-2026 \u2192 23-Dec-2026",
     "entry": 65.34,
     "stop": 64.24,
-    "target": 67.0,
+    "target": 67.24,
     "explain": "Ascending triangle \u2014 flat top ~\u20b965.3, rising lows. Buy break of top.",
     "rules": "Flat resistance, rising lows; buy break of flat top.",
     "timeframe": "30 Min",
@@ -64124,14 +64069,14 @@
     "fit": 80,
     "points": [],
     "points_abs": [],
-    "start_i": 108,
+    "start_i": 120,
     "end_i": 152,
-    "sessions": 44,
+    "sessions": 32,
     "sessions_ago": 7,
     "date_range": "18-Dec-2026 \u2192 23-Dec-2026",
     "entry": 64.89,
     "stop": 65.99,
-    "target": 63.23,
+    "target": 62.99,
     "explain": "Descending triangle \u2014 flat bottom ~\u20b964.9, falling highs. Sell break of bottom.",
     "rules": "Flat support, falling highs; sell break of flat bottom.",
     "timeframe": "30 Min",
@@ -66236,7 +66181,7 @@
       [
         "T1",
         75,
-        460.2283348563681
+        460.2283035537184
       ],
       [
         "T2",
@@ -66253,7 +66198,7 @@
       [
         "T1",
         75,
-        460.2283348563681
+        460.2283035537184
       ],
       [
         "T2",
@@ -69095,14 +69040,14 @@
     "fit": 76,
     "points": [],
     "points_abs": [],
-    "start_i": 108,
+    "start_i": 120,
     "end_i": 152,
-    "sessions": 44,
+    "sessions": 32,
     "sessions_ago": 7,
     "date_range": "18-Dec-2026 \u2192 23-Dec-2026",
     "entry": 65.34,
     "stop": 64.89,
-    "target": 66.78,
+    "target": 67.01,
     "explain": "Symmetrical triangle \u2014 wait for break of converging boundary.",
     "rules": "Converging highs and lows; break either way; target \u2248 triangle height.",
     "timeframe": "30 Min",
@@ -94896,7 +94841,7 @@
       [
         "A",
         32,
-        211.05867552350435
+        211.05869064306577
       ],
       [
         "B",
@@ -94913,7 +94858,7 @@
       [
         "A",
         32,
-        211.05867552350435
+        211.05869064306577
       ],
       [
         "B",
@@ -98048,6 +97993,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "NMDC",
+    "pattern": "Triple Top",
+    "direction": "BEARISH",
+    "fit": 83.0,
+    "points": [
+      [
+        "P1",
+        130,
+        65.94000244140625
+      ],
+      [
+        "P2",
+        132,
+        65.94000244140625
+      ],
+      [
+        "P3",
+        148,
+        65.33999633789062
+      ]
+    ],
+    "points_abs": [
+      [
+        "P1",
+        130,
+        65.94000244140625
+      ],
+      [
+        "P2",
+        132,
+        65.94000244140625
+      ],
+      [
+        "P3",
+        148,
+        65.33999633789062
+      ]
+    ],
+    "start_i": 130,
+    "end_i": 148,
+    "sessions": 18,
+    "sessions_ago": 11,
+    "date_range": "21-Dec-2026 \u2192 23-Dec-2026",
+    "entry": 64.55,
+    "stop": 66.6,
+    "target": 63.16,
+    "explain": "Triple top resistance ~\u20b965.9. Break \u20b964.6 confirms.",
+    "rules": "Three peaks at resistance; break below intervening lows.",
+    "timeframe": "30 Min",
+    "interval": "30m",
+    "live": 65.44,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "ASIANPAINT",
     "pattern": "Shark",
     "direction": "BEARISH",
@@ -98489,116 +98489,6 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 124.0,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "NMDC",
-    "pattern": "Triple Top",
-    "direction": "BEARISH",
-    "fit": 82.0,
-    "points": [
-      [
-        "P1",
-        120,
-        66.75
-      ],
-      [
-        "P2",
-        130,
-        65.94000244140625
-      ],
-      [
-        "P3",
-        148,
-        65.33999633789062
-      ]
-    ],
-    "points_abs": [
-      [
-        "P1",
-        120,
-        66.75
-      ],
-      [
-        "P2",
-        130,
-        65.94000244140625
-      ],
-      [
-        "P3",
-        148,
-        65.33999633789062
-      ]
-    ],
-    "start_i": 120,
-    "end_i": 148,
-    "sessions": 28,
-    "sessions_ago": 11,
-    "date_range": "18-Dec-2026 \u2192 23-Dec-2026",
-    "entry": 64.55,
-    "stop": 67.42,
-    "target": 62.35,
-    "explain": "Triple top resistance ~\u20b966.8. Break \u20b964.6 confirms.",
-    "rules": "Three peaks at resistance; break below intervening lows.",
-    "timeframe": "30 Min",
-    "interval": "30m",
-    "live": 65.44,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "NMDC",
-    "pattern": "Three Falling Peaks",
-    "direction": "BEARISH",
-    "fit": 82.0,
-    "points": [
-      [
-        "P1",
-        120,
-        66.75
-      ],
-      [
-        "P2",
-        130,
-        65.94000244140625
-      ],
-      [
-        "P3",
-        148,
-        65.33999633789062
-      ]
-    ],
-    "points_abs": [
-      [
-        "P1",
-        120,
-        66.75
-      ],
-      [
-        "P2",
-        130,
-        65.94000244140625
-      ],
-      [
-        "P3",
-        148,
-        65.33999633789062
-      ]
-    ],
-    "start_i": 120,
-    "end_i": 148,
-    "sessions": 28,
-    "sessions_ago": 11,
-    "date_range": "18-Dec-2026 \u2192 23-Dec-2026",
-    "entry": 64.55,
-    "stop": 67.42,
-    "target": 63.14,
-    "explain": "Three falling peaks \u20b966.8\u2192\u20b965.3. Break \u20b964.6 confirms supply.",
-    "rules": "Three lower highs (falling peaks) then break of recent low \u2014 bearish structure shift.",
-    "timeframe": "30 Min",
-    "interval": "30m",
-    "live": 65.44,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -119471,7 +119361,7 @@
       [
         "B",
         32,
-        211.05867552350435
+        211.05869064306577
       ],
       [
         "C",
@@ -119488,7 +119378,7 @@
       [
         "B",
         32,
-        211.05867552350435
+        211.05869064306577
       ],
       [
         "C",
@@ -121375,7 +121265,7 @@
       [
         "A",
         57,
-        432.7524443086601
+        432.7524778812694
       ],
       [
         "B",
@@ -121392,7 +121282,7 @@
       [
         "A",
         57,
-        432.7524443086601
+        432.7524778812694
       ],
       [
         "B",
@@ -122764,7 +122654,7 @@
       [
         "A",
         19,
-        315.63858460431294
+        315.6386147435557
       ],
       [
         "B",
@@ -122781,7 +122671,7 @@
       [
         "A",
         19,
-        315.63858460431294
+        315.6386147435557
       ],
       [
         "B",
@@ -136265,7 +136155,7 @@
       [
         "A",
         28,
-        144.0895394691663
+        144.08950807039565
       ],
       [
         "B",
@@ -136282,7 +136172,7 @@
       [
         "A",
         28,
-        144.0895394691663
+        144.08950807039565
       ],
       [
         "B",
@@ -136347,7 +136237,7 @@
     "sessions_ago": 20,
     "date_range": "09-Mar-2026 \u2192 03-Aug-2026",
     "entry": 43403.88,
-    "stop": 38796.77,
+    "stop": 38796.76,
     "target": 53111.58,
     "explain": "Flag: pole +32.5%, flag range \u20b94607.1. Buy above \u20b943403.9.",
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
@@ -136370,7 +136260,7 @@
     "sessions_ago": 20,
     "date_range": "09-Mar-2026 \u2192 03-Aug-2026",
     "entry": 43403.88,
-    "stop": 38796.77,
+    "stop": 38796.76,
     "target": 53111.58,
     "explain": "Pennant: pole +32.5%, flag range \u20b94607.1. Buy above \u20b943403.9.",
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
@@ -136393,7 +136283,7 @@
     "sessions_ago": 20,
     "date_range": "09-Mar-2026 \u2192 03-Aug-2026",
     "entry": 43403.88,
-    "stop": 38796.77,
+    "stop": 38796.76,
     "target": 53111.58,
     "explain": "High & Tight Flag: pole +32.5%, flag range \u20b94607.1. Buy above \u20b943403.9.",
     "rules": "Very strong advance (\u226530\u201350% pole) then tight flag; high historical reliability when strict.",
@@ -138283,7 +138173,7 @@
       [
         "A",
         58,
-        372.3053216511771
+        372.30528998662965
       ],
       [
         "B",
@@ -138300,7 +138190,7 @@
       [
         "A",
         58,
-        372.3053216511771
+        372.30528998662965
       ],
       [
         "B",
@@ -139816,7 +139706,7 @@
       [
         "D",
         83,
-        421.52133155116553
+        421.5213005265801
       ]
     ],
     "points_abs": [
@@ -139843,7 +139733,7 @@
       [
         "D",
         83,
-        421.52133155116553
+        421.5213005265801
       ]
     ],
     "start_i": 70,
@@ -144206,7 +144096,7 @@
       [
         "X",
         50,
-        306.90350103365677
+        306.9034714079938
       ],
       [
         "A",
@@ -144233,7 +144123,7 @@
       [
         "X",
         50,
-        306.90350103365677
+        306.9034714079938
       ],
       [
         "A",
@@ -144561,7 +144451,7 @@
       [
         "X",
         50,
-        306.90350103365677
+        306.9034714079938
       ],
       [
         "A",
@@ -144588,7 +144478,7 @@
       [
         "X",
         50,
-        306.90350103365677
+        306.9034714079938
       ],
       [
         "A",
@@ -149035,7 +148925,7 @@
       [
         "A",
         69,
-        2551.403742749576
+        2551.4040090033286
       ],
       [
         "B",
@@ -149062,7 +148952,7 @@
       [
         "A",
         69,
-        2551.403742749576
+        2551.4040090033286
       ],
       [
         "B",
@@ -150857,34 +150747,34 @@
       [
         "LS",
         58,
-        372.3053216511771
+        372.30528998662965
       ],
       [
         "H",
         69,
-        376.8373708104675
+        376.83733919539793
       ],
       [
         "RS",
         79,
-        362.1509282458411
+        362.15095936516354
       ]
     ],
     "points_abs": [
       [
         "LS",
         58,
-        372.3053216511771
+        372.30528998662965
       ],
       [
         "H",
         69,
-        376.8373708104675
+        376.83733919539793
       ],
       [
         "RS",
         79,
-        362.1509282458411
+        362.15095936516354
       ]
     ],
     "start_i": 58,
@@ -153164,7 +153054,7 @@
       [
         "LS",
         61,
-        306.68989858843105
+        306.6899304395265
       ],
       [
         "H",
@@ -153181,7 +153071,7 @@
       [
         "LS",
         61,
-        306.68989858843105
+        306.6899304395265
       ],
       [
         "H",
@@ -156879,7 +156769,7 @@
       [
         "X",
         108,
-        65.93000030517578
+        65.94000244140625
       ],
       [
         "A",
@@ -156906,7 +156796,7 @@
       [
         "X",
         108,
-        65.93000030517578
+        65.94000244140625
       ],
       [
         "A",
@@ -156936,8 +156826,8 @@
     "date_range": "21-Dec-2026 \u2192 22-Dec-2026",
     "entry": 65.12,
     "stop": 67.07,
-    "target": 64.71,
-    "explain": "Gartley BEARISH at D \u20b965.1 (XA=1.1, B/XA=0.53, D/XA=0.75).",
+    "target": 64.7,
+    "explain": "Gartley BEARISH at D \u20b965.1 (XA=1.1, B/XA=0.52, D/XA=0.75).",
     "rules": "B=0.618 XA; D=0.786 XA; AB=CD symmetry. PRZ at D.",
     "timeframe": "15 Min",
     "interval": "15m",
@@ -156954,7 +156844,7 @@
       [
         "X",
         108,
-        65.93000030517578
+        65.94000244140625
       ],
       [
         "A",
@@ -156981,7 +156871,7 @@
       [
         "X",
         108,
-        65.93000030517578
+        65.94000244140625
       ],
       [
         "A",
@@ -157011,8 +156901,8 @@
     "date_range": "21-Dec-2026 \u2192 22-Dec-2026",
     "entry": 65.12,
     "stop": 67.07,
-    "target": 64.71,
-    "explain": "Bat BEARISH at D \u20b965.1 (XA=1.1, B/XA=0.53, D/XA=0.75).",
+    "target": 64.7,
+    "explain": "Bat BEARISH at D \u20b965.1 (XA=1.1, B/XA=0.52, D/XA=0.75).",
     "rules": "B<0.618 XA (often 0.382\u20130.50); D=0.886 XA.",
     "timeframe": "15 Min",
     "interval": "15m",
