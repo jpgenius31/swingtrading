@@ -173,7 +173,7 @@
       [
         "A",
         44,
-        337.5437385394928
+        337.54370683997666
       ],
       [
         "B",
@@ -190,7 +190,7 @@
       [
         "A",
         44,
-        337.5437385394928
+        337.54370683997666
       ],
       [
         "B",
@@ -283,7 +283,7 @@
       [
         "A",
         44,
-        283.866153225412
+        283.86612180761034
       ],
       [
         "B",
@@ -300,7 +300,7 @@
       [
         "A",
         44,
-        283.866153225412
+        283.86612180761034
       ],
       [
         "B",
@@ -611,6 +611,61 @@
     "timeframe": "1 Hour",
     "interval": "1h",
     "live": 9489.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "TATACONSUM",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 95.0,
+    "points": [
+      [
+        "A",
+        167,
+        1165.300048828125
+      ],
+      [
+        "B",
+        170,
+        1115.0
+      ],
+      [
+        "C",
+        176,
+        1171.5999755859375
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        167,
+        1165.300048828125
+      ],
+      [
+        "B",
+        170,
+        1115.0
+      ],
+      [
+        "C",
+        176,
+        1171.5999755859375
+      ]
+    ],
+    "start_i": 167,
+    "end_i": 176,
+    "sessions": 9,
+    "sessions_ago": 3,
+    "date_range": "08-Dec-2026 \u2192 21-Dec-2026",
+    "entry": 1115.0,
+    "stop": 1180.97,
+    "target": 1058.4,
+    "explain": "Double top: A \u20b91165.3 \u2248 C \u20b91171.6 (diff 0.5%). Neckline B \u20b91115.0 (\u22124.3% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1140.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -1161,6 +1216,61 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 952.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "DMART",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 93.0,
+    "points": [
+      [
+        "A",
+        162,
+        3619.0
+      ],
+      [
+        "B",
+        172,
+        3446.199951171875
+      ],
+      [
+        "C",
+        176,
+        3572.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        162,
+        3619.0
+      ],
+      [
+        "B",
+        172,
+        3446.199951171875
+      ],
+      [
+        "C",
+        176,
+        3572.0
+      ]
+    ],
+    "start_i": 162,
+    "end_i": 176,
+    "sessions": 14,
+    "sessions_ago": 3,
+    "date_range": "01-Dec-2026 \u2192 21-Dec-2026",
+    "entry": 3446.2,
+    "stop": 3647.95,
+    "target": 3273.4,
+    "explain": "Double top: A \u20b93619.0 \u2248 C \u20b93572.0 (diff 1.3%). Neckline B \u20b93446.2 (\u22123.5% from peaks). Breakdown below neckline confirmed.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 3430.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -3295,6 +3405,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "DMART",
+    "pattern": "Head & Shoulders",
+    "direction": "BEARISH",
+    "fit": 86.0,
+    "points": [
+      [
+        "LS",
+        162,
+        3619.0
+      ],
+      [
+        "H",
+        168,
+        3649.89990234375
+      ],
+      [
+        "RS",
+        176,
+        3572.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "LS",
+        162,
+        3619.0
+      ],
+      [
+        "H",
+        168,
+        3649.89990234375
+      ],
+      [
+        "RS",
+        176,
+        3572.0
+      ]
+    ],
+    "start_i": 162,
+    "end_i": 176,
+    "sessions": 14,
+    "sessions_ago": 3,
+    "date_range": "01-Dec-2026 \u2192 21-Dec-2026",
+    "entry": 3446.2,
+    "stop": 3655.19,
+    "target": 3242.5,
+    "explain": "H&S head \u20b93649.9, neckline ~\u20b93446.2. Bearish on break below neckline.",
+    "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 3430.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "SIEMENS",
     "pattern": "Head & Shoulders",
     "direction": "BEARISH",
@@ -4558,7 +4723,7 @@
       [
         "P2",
         84,
-        289.3727816745866
+        289.3728147203145
       ],
       [
         "P3",
@@ -4575,7 +4740,7 @@
       [
         "P2",
         84,
-        289.3727816745866
+        289.3728147203145
       ],
       [
         "P3",
@@ -4773,7 +4938,7 @@
       [
         "P1",
         80,
-        138744.5800295239
+        138744.56387390738
       ],
       [
         "P2",
@@ -4790,7 +4955,7 @@
       [
         "P1",
         80,
-        138744.5800295239
+        138744.56387390738
       ],
       [
         "P2",
@@ -4809,8 +4974,8 @@
     "sessions_ago": 3,
     "date_range": "06-Jul-2026 \u2192 30-Nov-2026",
     "entry": 115187.3,
-    "stop": 140132.03,
-    "target": 110402.72,
+    "stop": 140132.01,
+    "target": 110402.74,
     "explain": "Three falling peaks \u20b9138744.6\u2192\u20b9133960.0. Break \u20b9115187.3 confirms supply.",
     "rules": "Three lower highs (falling peaks) then break of recent low \u2014 bearish structure shift.",
     "timeframe": "Weekly",
@@ -6020,6 +6185,29 @@
     "extra_patterns": []
   },
   {
+    "stock": "TATACONSUM",
+    "pattern": "Ascending Triangle",
+    "direction": "BULLISH",
+    "fit": 80,
+    "points": [],
+    "points_abs": [],
+    "start_i": 138,
+    "end_i": 176,
+    "sessions": 38,
+    "sessions_ago": 3,
+    "date_range": "26-Oct-2026 \u2192 21-Dec-2026",
+    "entry": 1171.6,
+    "stop": 1103.85,
+    "target": 1441.4,
+    "explain": "Ascending triangle \u2014 flat top ~\u20b91171.6, rising lows. Buy break of top.",
+    "rules": "Flat resistance, rising lows; buy break of flat top.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1140.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "BAJAJ-AUTO",
     "pattern": "Ascending Triangle",
     "direction": "BULLISH",
@@ -6200,6 +6388,29 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 123.74,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "DMART",
+    "pattern": "Ascending Triangle",
+    "direction": "BULLISH",
+    "fit": 80,
+    "points": [],
+    "points_abs": [],
+    "start_i": 149,
+    "end_i": 176,
+    "sessions": 27,
+    "sessions_ago": 3,
+    "date_range": "11-Nov-2026 \u2192 21-Dec-2026",
+    "entry": 3572.0,
+    "stop": 3411.74,
+    "target": 3629.1,
+    "explain": "Ascending triangle \u2014 flat top ~\u20b93572.0, rising lows. Buy break of top.",
+    "rules": "Flat resistance, rising lows; buy break of flat top.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 3430.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -6562,7 +6773,7 @@
     "date_range": "17-Dec-2026 \u2192 24-Dec-2026",
     "entry": 64.94,
     "stop": 66.06,
-    "target": 63.7,
+    "target": 64.51,
     "explain": "Descending triangle \u2014 flat bottom ~\u20b964.9, falling highs. Sell break of bottom.",
     "rules": "Flat support, falling highs; sell break of flat bottom.",
     "timeframe": "1 Hour",
@@ -7343,6 +7554,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "EICHERMOT",
+    "pattern": "Triple Top",
+    "direction": "BEARISH",
+    "fit": 78.0,
+    "points": [
+      [
+        "P1",
+        158,
+        8360.0
+      ],
+      [
+        "P2",
+        172,
+        8525.0
+      ],
+      [
+        "P3",
+        176,
+        8530.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "P1",
+        158,
+        8360.0
+      ],
+      [
+        "P2",
+        172,
+        8525.0
+      ],
+      [
+        "P3",
+        176,
+        8530.0
+      ]
+    ],
+    "start_i": 158,
+    "end_i": 176,
+    "sessions": 18,
+    "sessions_ago": 3,
+    "date_range": "25-Nov-2026 \u2192 21-Dec-2026",
+    "entry": 7890.5,
+    "stop": 8615.3,
+    "target": 7251.0,
+    "explain": "Triple top resistance ~\u20b98530.0. Break \u20b97890.5 confirms.",
+    "rules": "Three peaks at resistance; break below intervening lows.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 8335.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "BAJAJ-AUTO",
     "pattern": "Rising Wedge",
     "direction": "BEARISH",
@@ -7431,6 +7697,29 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 3123.4,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "BANKBARODA",
+    "pattern": "Rising Wedge",
+    "direction": "BEARISH",
+    "fit": 78,
+    "points": [],
+    "points_abs": [],
+    "start_i": 132,
+    "end_i": 176,
+    "sessions": 44,
+    "sessions_ago": 3,
+    "date_range": "15-Oct-2026 \u2192 21-Dec-2026",
+    "entry": 272.9,
+    "stop": 306.13,
+    "target": 208.43,
+    "explain": "Rising wedge (higher highs & lows, converging) \u2014 bias break lower.",
+    "rules": "Rising highs & lows, converging; usually bearish on break of lower line.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 294.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -7743,29 +8032,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "NMDC",
-    "pattern": "Falling Wedge",
-    "direction": "BULLISH",
-    "fit": 78,
-    "points": [],
-    "points_abs": [],
-    "start_i": 118,
-    "end_i": 156,
-    "sessions": 38,
-    "sessions_ago": 3,
-    "date_range": "17-Dec-2026 \u2192 24-Dec-2026",
-    "entry": 65.41,
-    "stop": 64.29,
-    "target": 66.65,
-    "explain": "Falling wedge \u2014 bias break higher.",
-    "rules": "Falling highs & lows, converging; usually bullish on break of upper line.",
-    "timeframe": "1 Hour",
-    "interval": "1h",
-    "live": 65.0,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "SRF",
     "pattern": "Falling Wedge",
     "direction": "BULLISH",
@@ -7802,7 +8068,7 @@
       [
         "P2",
         84,
-        289.3727816745866
+        289.3728147203145
       ],
       [
         "P3",
@@ -7819,7 +8085,7 @@
       [
         "P2",
         84,
-        289.3727816745866
+        289.3728147203145
       ],
       [
         "P3",
@@ -7844,6 +8110,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "DMART",
+    "pattern": "Triple Top",
+    "direction": "BEARISH",
+    "fit": 77.0,
+    "points": [
+      [
+        "P1",
+        162,
+        3619.0
+      ],
+      [
+        "P2",
+        168,
+        3649.89990234375
+      ],
+      [
+        "P3",
+        176,
+        3572.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "P1",
+        162,
+        3619.0
+      ],
+      [
+        "P2",
+        168,
+        3649.89990234375
+      ],
+      [
+        "P3",
+        176,
+        3572.0
+      ]
+    ],
+    "start_i": 162,
+    "end_i": 176,
+    "sessions": 14,
+    "sessions_ago": 3,
+    "date_range": "01-Dec-2026 \u2192 21-Dec-2026",
+    "entry": 3446.2,
+    "stop": 3686.4,
+    "target": 3242.5,
+    "explain": "Triple top resistance ~\u20b93649.9. Break \u20b93446.2 confirms.",
+    "rules": "Three peaks at resistance; break below intervening lows.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 3430.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "MRF",
     "pattern": "Triple Top",
     "direction": "BEARISH",
@@ -7852,7 +8173,7 @@
       [
         "P1",
         80,
-        138744.5800295239
+        138744.56387390738
       ],
       [
         "P2",
@@ -7869,7 +8190,7 @@
       [
         "P1",
         80,
-        138744.5800295239
+        138744.56387390738
       ],
       [
         "P2",
@@ -7888,8 +8209,8 @@
     "sessions_ago": 3,
     "date_range": "06-Jul-2026 \u2192 30-Nov-2026",
     "entry": 115187.3,
-    "stop": 140132.03,
-    "target": 91630.03,
+    "stop": 140132.01,
+    "target": 91630.04,
     "explain": "Triple top resistance ~\u20b9138744.6. Break \u20b9115187.3 confirms.",
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Weekly",
@@ -8288,7 +8609,7 @@
       [
         "T2",
         84,
-        289.3727816745866
+        289.3728147203145
       ],
       [
         "T3",
@@ -8305,7 +8626,7 @@
       [
         "T2",
         84,
-        289.3727816745866
+        289.3728147203145
       ],
       [
         "T3",
@@ -9000,6 +9321,29 @@
     "timeframe": "15 Min",
     "interval": "15m",
     "live": 5215.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "TATACONSUM",
+    "pattern": "Symmetrical Triangle",
+    "direction": "BEARISH",
+    "fit": 76,
+    "points": [],
+    "points_abs": [],
+    "start_i": 138,
+    "end_i": 176,
+    "sessions": 38,
+    "sessions_ago": 3,
+    "date_range": "26-Oct-2026 \u2192 21-Dec-2026",
+    "entry": 1171.6,
+    "stop": 1115.0,
+    "target": 873.5,
+    "explain": "Symmetrical triangle \u2014 wait for break of converging boundary.",
+    "rules": "Converging highs and lows; break either way; target \u2248 triangle height.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1140.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -9984,7 +10328,7 @@
       [
         "T1",
         80,
-        138744.5800295239
+        138744.56387390738
       ],
       [
         "T2",
@@ -10001,7 +10345,7 @@
       [
         "T1",
         80,
-        138744.5800295239
+        138744.56387390738
       ],
       [
         "T2",
@@ -10021,7 +10365,7 @@
     "date_range": "06-Jul-2026 \u2192 30-Nov-2026",
     "entry": 132620.4,
     "stop": 136639.2,
-    "target": 131567.71,
+    "target": 131567.72,
     "explain": "Resistance trendline 3 touches near \u20b9133960.0. Rejection or break decides.",
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Weekly",
@@ -10335,6 +10679,29 @@
     "timeframe": "15 Min",
     "interval": "15m",
     "live": 411.25,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "DMART",
+    "pattern": "Rectangle Top",
+    "direction": "BEARISH",
+    "fit": 74,
+    "points": [],
+    "points_abs": [],
+    "start_i": 157,
+    "end_i": 176,
+    "sessions": 19,
+    "sessions_ago": 3,
+    "date_range": "23-Nov-2026 \u2192 21-Dec-2026",
+    "entry": 3434.4,
+    "stop": 3649.77,
+    "target": 3255.17,
+    "explain": "Rectangle after advance \u2014 support \u20b93434.4, resistance \u20b93613.6.",
+    "rules": "Sideways after up-move; break of support is bearish continuation/reversal.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 3430.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -10735,6 +11102,29 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 341.1,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "BANKBARODA",
+    "pattern": "Broadening Top",
+    "direction": "BEARISH",
+    "fit": 72,
+    "points": [],
+    "points_abs": [],
+    "start_i": 138,
+    "end_i": 176,
+    "sessions": 38,
+    "sessions_ago": 3,
+    "date_range": "26-Oct-2026 \u2192 21-Dec-2026",
+    "entry": 257.44,
+    "stop": 301.53,
+    "target": 219.27,
+    "explain": "Broadening top \u2014 expanding range, volatile; bias downside resolution.",
+    "rules": "Expanding swings (higher highs & lower lows) at tops \u2014 volatile, often resolves down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 294.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -11560,6 +11950,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "NESTLEIND",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 94.0,
+    "points": [
+      [
+        "A",
+        167,
+        1337.5
+      ],
+      [
+        "B",
+        170,
+        1274.0999755859375
+      ],
+      [
+        "C",
+        175,
+        1331.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        167,
+        1337.5
+      ],
+      [
+        "B",
+        170,
+        1274.0999755859375
+      ],
+      [
+        "C",
+        175,
+        1331.0
+      ]
+    ],
+    "start_i": 167,
+    "end_i": 175,
+    "sessions": 8,
+    "sessions_ago": 4,
+    "date_range": "08-Dec-2026 \u2192 18-Dec-2026",
+    "entry": 1274.1,
+    "stop": 1348.2,
+    "target": 1210.7,
+    "explain": "Double top: A \u20b91337.5 \u2248 C \u20b91331.0 (diff 0.5%). Neckline B \u20b91274.1 (\u22124.3% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1281.5,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "INDUSINDBK",
     "pattern": "Double Top",
     "direction": "BEARISH",
@@ -11941,6 +12386,61 @@
     "timeframe": "Daily",
     "interval": "1d",
     "live": 12384.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "MRF",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 94.0,
+    "points": [
+      [
+        "A",
+        157,
+        131700.0
+      ],
+      [
+        "B",
+        170,
+        127405.0
+      ],
+      [
+        "C",
+        175,
+        132500.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        157,
+        131700.0
+      ],
+      [
+        "B",
+        170,
+        127405.0
+      ],
+      [
+        "C",
+        175,
+        132500.0
+      ]
+    ],
+    "start_i": 157,
+    "end_i": 175,
+    "sessions": 18,
+    "sessions_ago": 4,
+    "date_range": "23-Nov-2026 \u2192 18-Dec-2026",
+    "entry": 127405.0,
+    "stop": 133560.0,
+    "target": 122310.0,
+    "explain": "Double top: A \u20b9131700.0 \u2248 C \u20b9132500.0 (diff 0.6%). Neckline B \u20b9127405.0 (\u22123.3% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 130485.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -13811,7 +14311,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 130485.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -14527,61 +15027,6 @@
     "timeframe": "Daily",
     "interval": "1d",
     "live": 919.55,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "NESTLEIND",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 86.0,
-    "points": [
-      [
-        "A",
-        167,
-        1337.5
-      ],
-      [
-        "B",
-        170,
-        1274.0999755859375
-      ],
-      [
-        "C",
-        175,
-        1331.0
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        167,
-        1337.5
-      ],
-      [
-        "B",
-        170,
-        1274.0999755859375
-      ],
-      [
-        "C",
-        175,
-        1331.0
-      ]
-    ],
-    "start_i": 167,
-    "end_i": 175,
-    "sessions": 8,
-    "sessions_ago": 4,
-    "date_range": "08-Dec-2026 \u2192 18-Dec-2026",
-    "entry": 1274.1,
-    "stop": 1348.2,
-    "target": 1210.7,
-    "explain": "Double top: A \u20b91337.5 \u2248 C \u20b91331.0 (diff 0.5%). Neckline B \u20b91274.1 (\u22124.3% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -16716,7 +17161,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 142.49,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -16827,61 +17272,6 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 425.35,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "MRF",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 83.0,
-    "points": [
-      [
-        "A",
-        157,
-        131700.0
-      ],
-      [
-        "B",
-        170,
-        127405.0
-      ],
-      [
-        "C",
-        175,
-        132500.0
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        157,
-        131700.0
-      ],
-      [
-        "B",
-        170,
-        127405.0
-      ],
-      [
-        "C",
-        175,
-        132500.0
-      ]
-    ],
-    "start_i": 157,
-    "end_i": 175,
-    "sessions": 18,
-    "sessions_ago": 4,
-    "date_range": "23-Nov-2026 \u2192 18-Dec-2026",
-    "entry": 127405.0,
-    "stop": 133560.0,
-    "target": 122310.0,
-    "explain": "Double top: A \u20b9131700.0 \u2248 C \u20b9132500.0 (diff 0.6%). Neckline B \u20b9127405.0 (\u22123.3% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -17416,7 +17806,7 @@
     "rules": "Three lower highs (falling peaks) then break of recent low \u2014 bearish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -19996,7 +20386,7 @@
     "rules": "Flat resistance, rising lows; buy break of flat top.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -20984,7 +21374,7 @@
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 130485.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -21572,7 +21962,7 @@
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -21595,7 +21985,7 @@
     "rules": "Rising highs & lows, converging; usually bearish on break of lower line.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -23614,7 +24004,7 @@
     "rules": "Converging highs and lows; break either way; target \u2248 triangle height.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 142.49,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -24068,7 +24458,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 950.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -24986,7 +25376,7 @@
     "rules": "Sideways after up-move; break of support is bearish continuation/reversal.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -25428,6 +25818,29 @@
     "extra_patterns": []
   },
   {
+    "stock": "APOLLOHOSP",
+    "pattern": "Broadening Top",
+    "direction": "BEARISH",
+    "fit": 72,
+    "points": [],
+    "points_abs": [],
+    "start_i": 136,
+    "end_i": 175,
+    "sessions": 39,
+    "sessions_ago": 4,
+    "date_range": "22-Oct-2026 \u2192 18-Dec-2026",
+    "entry": 8230.83,
+    "stop": 9460.84,
+    "target": 7186.33,
+    "explain": "Broadening top \u2014 expanding range, volatile; bias downside resolution.",
+    "rules": "Expanding swings (higher highs & lower lows) at tops \u2014 volatile, often resolves down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 9457.5,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "HEROMOTOCO",
     "pattern": "Broadening Bottom",
     "direction": "BULLISH",
@@ -25713,6 +26126,29 @@
     "extra_patterns": []
   },
   {
+    "stock": "MARICO",
+    "pattern": "Broadening Top",
+    "direction": "BEARISH",
+    "fit": 72,
+    "points": [],
+    "points_abs": [],
+    "start_i": 137,
+    "end_i": 175,
+    "sessions": 38,
+    "sessions_ago": 4,
+    "date_range": "23-Oct-2026 \u2192 18-Dec-2026",
+    "entry": 865.08,
+    "stop": 971.69,
+    "target": 777.53,
+    "explain": "Broadening top \u2014 expanding range, volatile; bias downside resolution.",
+    "rules": "Expanding swings (higher highs & lower lows) at tops \u2014 volatile, often resolves down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 950.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "PAGEIND",
     "pattern": "Broadening Bottom",
     "direction": "BULLISH",
@@ -25896,7 +26332,7 @@
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 950.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -26006,7 +26442,7 @@
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 142.49,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -26549,7 +26985,7 @@
       [
         "B",
         58,
-        1713.752627934853
+        1713.7524915871297
       ],
       [
         "C",
@@ -26566,7 +27002,7 @@
       [
         "B",
         58,
-        1713.752627934853
+        1713.7524915871297
       ],
       [
         "C",
@@ -30221,7 +30657,7 @@
     "rules": "B\u22480.886 XA; D\u22481.618 XA.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3725.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -31011,7 +31447,7 @@
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4219.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -31066,7 +31502,7 @@
     "rules": "Three lower highs (falling peaks) then break of recent low \u2014 bearish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4219.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -32429,9 +32865,9 @@
     "fit": 80,
     "points": [],
     "points_abs": [],
-    "start_i": 117,
+    "start_i": 119,
     "end_i": 154,
-    "sessions": 37,
+    "sessions": 35,
     "sessions_ago": 5,
     "date_range": "21-Dec-2026 \u2192 24-Dec-2026",
     "entry": 65.36,
@@ -32452,9 +32888,9 @@
     "fit": 80,
     "points": [],
     "points_abs": [],
-    "start_i": 117,
+    "start_i": 119,
     "end_i": 154,
-    "sessions": 37,
+    "sessions": 35,
     "sessions_ago": 5,
     "date_range": "21-Dec-2026 \u2192 24-Dec-2026",
     "entry": 64.94,
@@ -35746,9 +36182,9 @@
     "fit": 76,
     "points": [],
     "points_abs": [],
-    "start_i": 117,
+    "start_i": 119,
     "end_i": 154,
-    "sessions": 37,
+    "sessions": 35,
     "sessions_ago": 5,
     "date_range": "21-Dec-2026 \u2192 24-Dec-2026",
     "entry": 65.36,
@@ -36678,6 +37114,29 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 1017.7,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "SIEMENS",
+    "pattern": "Broadening Top",
+    "direction": "BEARISH",
+    "fit": 72,
+    "points": [],
+    "points_abs": [],
+    "start_i": 154,
+    "end_i": 174,
+    "sessions": 20,
+    "sessions_ago": 5,
+    "date_range": "18-Nov-2026 \u2192 17-Dec-2026",
+    "entry": 3567.17,
+    "stop": 3949.13,
+    "target": 3262.63,
+    "explain": "Broadening top \u2014 expanding range, volatile; bias downside resolution.",
+    "rules": "Expanding swings (higher highs & lower lows) at tops \u2014 volatile, often resolves down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 3725.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -37897,6 +38356,61 @@
     "timeframe": "Daily",
     "interval": "1d",
     "live": 216.54,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "JSWSTEEL",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 94.0,
+    "points": [
+      [
+        "A",
+        106,
+        1335.0
+      ],
+      [
+        "B",
+        131,
+        1158.0
+      ],
+      [
+        "C",
+        173,
+        1328.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        106,
+        1335.0
+      ],
+      [
+        "B",
+        131,
+        1158.0
+      ],
+      [
+        "C",
+        173,
+        1328.0
+      ]
+    ],
+    "start_i": 106,
+    "end_i": 173,
+    "sessions": 67,
+    "sessions_ago": 6,
+    "date_range": "07-Sep-2026 \u2192 16-Dec-2026",
+    "entry": 1158.0,
+    "stop": 1345.68,
+    "target": 981.0,
+    "explain": "Double top: A \u20b91335.0 \u2248 C \u20b91328.0 (diff 0.5%). Neckline B \u20b91158.0 (\u221212.8% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -42876,7 +43390,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -43768,7 +44282,7 @@
     "points": [
       [
         "P1",
-        136,
+        137,
         65.94000244140625
       ],
       [
@@ -43785,7 +44299,7 @@
     "points_abs": [
       [
         "P1",
-        136,
+        137,
         65.94000244140625
       ],
       [
@@ -43799,9 +44313,9 @@
         65.41000366210938
       ]
     ],
-    "start_i": 136,
+    "start_i": 137,
     "end_i": 153,
-    "sessions": 17,
+    "sessions": 16,
     "sessions_ago": 6,
     "date_range": "21-Dec-2026 \u2192 24-Dec-2026",
     "entry": 64.55,
@@ -47949,7 +48463,7 @@
     "rules": "Falling highs & lows, converging; usually bullish on break of upper line.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 425.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -48967,7 +49481,7 @@
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -48990,7 +49504,7 @@
     "rules": "Converging highs and lows; break either way; target \u2248 triangle height.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -50758,7 +51272,7 @@
     "points": [
       [
         "T1",
-        136,
+        137,
         65.94000244140625
       ],
       [
@@ -50775,7 +51289,7 @@
     "points_abs": [
       [
         "T1",
-        136,
+        137,
         65.94000244140625
       ],
       [
@@ -50789,9 +51303,9 @@
         65.41000366210938
       ]
     ],
-    "start_i": 136,
+    "start_i": 137,
     "end_i": 153,
-    "sessions": 17,
+    "sessions": 16,
     "sessions_ago": 6,
     "date_range": "21-Dec-2026 \u2192 24-Dec-2026",
     "entry": 64.76,
@@ -51209,7 +51723,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 425.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -51301,7 +51815,7 @@
     "rules": "Sideways after up-move; break of support is bearish continuation/reversal.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -51324,7 +51838,7 @@
     "rules": "Sideways after down-move; break of resistance is bullish.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -52028,6 +52542,29 @@
     "timeframe": "Daily",
     "interval": "1d",
     "live": 222.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "BERGEPAINT",
+    "pattern": "Broadening Bottom",
+    "direction": "BULLISH",
+    "fit": 72,
+    "points": [],
+    "points_abs": [],
+    "start_i": 153,
+    "end_i": 173,
+    "sessions": 20,
+    "sessions_ago": 6,
+    "date_range": "17-Nov-2026 \u2192 16-Dec-2026",
+    "entry": 475.43,
+    "stop": 440.58,
+    "target": 501.3,
+    "explain": "Broadening bottom \u2014 expanding range; bias upside resolution.",
+    "rules": "Expanding swings at bottoms \u2014 volatile, often resolves up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 425.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -52872,6 +53409,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "JSWSTEEL",
+    "pattern": "Double Bottom",
+    "direction": "BULLISH",
+    "fit": 94.0,
+    "points": [
+      [
+        "A",
+        104,
+        1295.0
+      ],
+      [
+        "B",
+        146,
+        1370.0
+      ],
+      [
+        "C",
+        172,
+        1295.0999755859375
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        104,
+        1295.0
+      ],
+      [
+        "B",
+        146,
+        1370.0
+      ],
+      [
+        "C",
+        172,
+        1295.0999755859375
+      ]
+    ],
+    "start_i": 104,
+    "end_i": 172,
+    "sessions": 68,
+    "sessions_ago": 7,
+    "date_range": "03-Sep-2026 \u2192 15-Dec-2026",
+    "entry": 1370.0,
+    "stop": 1284.64,
+    "target": 1445.0,
+    "explain": "Double bottom: A \u20b91295.0 \u2248 C \u20b91295.1 (diff 0.0%). Neckline B \u20b91370.0 (+5.8% above troughs). Wait for daily close above neckline.",
+    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1309.4,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "ADANIENT",
     "pattern": "Three Falling Peaks",
     "direction": "BEARISH",
@@ -53143,6 +53735,61 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 1015.2,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "BAJAJ-AUTO",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 94.0,
+    "points": [
+      [
+        "A",
+        160,
+        10900.0
+      ],
+      [
+        "B",
+        165,
+        9967.0
+      ],
+      [
+        "C",
+        172,
+        10911.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        160,
+        10900.0
+      ],
+      [
+        "B",
+        165,
+        9967.0
+      ],
+      [
+        "C",
+        172,
+        10911.0
+      ]
+    ],
+    "start_i": 160,
+    "end_i": 172,
+    "sessions": 12,
+    "sessions_ago": 7,
+    "date_range": "27-Nov-2026 \u2192 15-Dec-2026",
+    "entry": 9967.0,
+    "stop": 10998.29,
+    "target": 9023.0,
+    "explain": "Double top: A \u20b910900.0 \u2248 C \u20b910911.0 (diff 0.1%). Neckline B \u20b99967.0 (\u22128.6% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 10385.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -53595,7 +54242,7 @@
       [
         "P1",
         75,
-        460.2283035537184
+        460.2283348563681
       ],
       [
         "P2",
@@ -53612,7 +54259,7 @@
       [
         "P1",
         75,
-        460.2283035537184
+        460.2283348563681
       ],
       [
         "P2",
@@ -53638,61 +54285,6 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 383.0,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "JSWSTEEL",
-    "pattern": "Double Bottom",
-    "direction": "BULLISH",
-    "fit": 91.0,
-    "points": [
-      [
-        "A",
-        104,
-        1295.0
-      ],
-      [
-        "B",
-        146,
-        1370.0
-      ],
-      [
-        "C",
-        172,
-        1295.0999755859375
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        104,
-        1295.0
-      ],
-      [
-        "B",
-        146,
-        1370.0
-      ],
-      [
-        "C",
-        172,
-        1295.0999755859375
-      ]
-    ],
-    "start_i": 104,
-    "end_i": 172,
-    "sessions": 68,
-    "sessions_ago": 7,
-    "date_range": "03-Sep-2026 \u2192 15-Dec-2026",
-    "entry": 1370.0,
-    "stop": 1284.64,
-    "target": 1445.0,
-    "explain": "Double bottom: A \u20b91295.0 \u2248 C \u20b91295.1 (diff 0.0%). Neckline B \u20b91370.0 (+5.8% above troughs). Wait for daily close above neckline.",
-    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -53748,61 +54340,6 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 12929.0,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "BAJAJ-AUTO",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 90.0,
-    "points": [
-      [
-        "A",
-        160,
-        10900.0
-      ],
-      [
-        "B",
-        165,
-        9967.0
-      ],
-      [
-        "C",
-        172,
-        10911.0
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        160,
-        10900.0
-      ],
-      [
-        "B",
-        165,
-        9967.0
-      ],
-      [
-        "C",
-        172,
-        10911.0
-      ]
-    ],
-    "start_i": 160,
-    "end_i": 172,
-    "sessions": 12,
-    "sessions_ago": 7,
-    "date_range": "27-Nov-2026 \u2192 15-Dec-2026",
-    "entry": 9967.0,
-    "stop": 10998.29,
-    "target": 9023.0,
-    "explain": "Double top: A \u20b910900.0 \u2248 C \u20b910911.0 (diff 0.1%). Neckline B \u20b99967.0 (\u22128.6% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -55087,7 +55624,7 @@
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 10385.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -56667,7 +57204,7 @@
     "rules": "Three troughs at support; break above intervening highs.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -56777,7 +57314,7 @@
     "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3430.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -57862,7 +58399,7 @@
     "rules": "Three lower highs (falling peaks) then break of recent low \u2014 bearish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4240.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -58212,7 +58749,7 @@
     "rules": "Three higher lows (rising valleys) then break of recent high \u2014 bullish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -59130,7 +59667,7 @@
     "rules": "Flat resistance, rising lows; buy break of flat top.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 10385.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -59153,7 +59690,7 @@
     "rules": "Flat support, falling highs; sell break of flat bottom.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 10385.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -59401,30 +59938,7 @@
     "rules": "Three troughs at support; break above intervening highs.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "DMART",
-    "pattern": "Descending Triangle",
-    "direction": "BEARISH",
-    "fit": 80,
-    "points": [],
-    "points_abs": [],
-    "start_i": 123,
-    "end_i": 172,
-    "sessions": 49,
-    "sessions_ago": 7,
-    "date_range": "01-Oct-2026 \u2192 15-Dec-2026",
-    "entry": 3446.2,
-    "stop": 3686.4,
-    "target": 2993.2,
-    "explain": "Descending triangle \u2014 flat bottom ~\u20b93446.2, falling highs. Sell break of bottom.",
-    "rules": "Flat support, falling highs; sell break of flat bottom.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
+    "live": 3430.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -59948,29 +60462,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "EICHERMOT",
-    "pattern": "Rising Wedge",
-    "direction": "BEARISH",
-    "fit": 78,
-    "points": [],
-    "points_abs": [],
-    "start_i": 115,
-    "end_i": 172,
-    "sessions": 57,
-    "sessions_ago": 7,
-    "date_range": "21-Sep-2026 \u2192 15-Dec-2026",
-    "entry": 7890.5,
-    "stop": 8610.25,
-    "target": 7088.5,
-    "explain": "Rising wedge (higher highs & lows, converging) \u2014 bias break lower.",
-    "rules": "Rising highs & lows, converging; usually bearish on break of lower line.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "BAJAJ-AUTO",
     "pattern": "Rising Wedge",
     "direction": "BEARISH",
@@ -60402,7 +60893,7 @@
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4240.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -61199,7 +61690,7 @@
       [
         "T1",
         75,
-        460.2283035537184
+        460.2283348563681
       ],
       [
         "T2",
@@ -61216,7 +61707,7 @@
       [
         "T1",
         75,
-        460.2283035537184
+        460.2283348563681
       ],
       [
         "T2",
@@ -61296,7 +61787,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -61585,7 +62076,7 @@
     "rules": "Converging highs and lows; break either way; target \u2248 triangle height.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 10385.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -61640,7 +62131,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 10385.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -62077,29 +62568,6 @@
   },
   {
     "stock": "DMART",
-    "pattern": "Symmetrical Triangle",
-    "direction": "BEARISH",
-    "fit": 76,
-    "points": [],
-    "points_abs": [],
-    "start_i": 123,
-    "end_i": 172,
-    "sessions": 49,
-    "sessions_ago": 7,
-    "date_range": "01-Oct-2026 \u2192 15-Dec-2026",
-    "entry": 3649.9,
-    "stop": 3446.2,
-    "target": 3095.05,
-    "explain": "Symmetrical triangle \u2014 wait for break of converging boundary.",
-    "rules": "Converging highs and lows; break either way; target \u2248 triangle height.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "DMART",
     "pattern": "Trendline S/R",
     "direction": "BULLISH",
     "fit": 76,
@@ -62149,7 +62617,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3430.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -63365,7 +63833,7 @@
     "rules": "Sideways after up-move; break of support is bearish continuation/reversal.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4240.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -64367,6 +64835,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "BRITANNIA",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 94.0,
+    "points": [
+      [
+        "A",
+        132,
+        4964.0
+      ],
+      [
+        "B",
+        140,
+        4499.89990234375
+      ],
+      [
+        "C",
+        171,
+        4995.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        132,
+        4964.0
+      ],
+      [
+        "B",
+        140,
+        4499.89990234375
+      ],
+      [
+        "C",
+        171,
+        4995.0
+      ]
+    ],
+    "start_i": 132,
+    "end_i": 171,
+    "sessions": 39,
+    "sessions_ago": 8,
+    "date_range": "15-Oct-2026 \u2192 14-Dec-2026",
+    "entry": 4499.9,
+    "stop": 5034.96,
+    "target": 4004.8,
+    "explain": "Double top: A \u20b94964.0 \u2248 C \u20b94995.0 (diff 0.6%). Neckline B \u20b94499.9 (\u22129.3% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 4691.6,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "TATACONSUM",
     "pattern": "ABCD",
     "direction": "BEARISH",
@@ -64437,7 +64960,7 @@
     "rules": "BC retraces 0.618\u20130.786 of AB; CD \u2248 1.0\u00d7AB (or 1.27/1.618). D is completion zone.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1140.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -64493,6 +65016,61 @@
     "timeframe": "1 Hour",
     "interval": "1h",
     "live": 1145.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "DLF",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 94.0,
+    "points": [
+      [
+        "A",
+        161,
+        816.0
+      ],
+      [
+        "B",
+        165,
+        770.2999877929688
+      ],
+      [
+        "C",
+        171,
+        813.0499877929688
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        161,
+        816.0
+      ],
+      [
+        "B",
+        165,
+        770.2999877929688
+      ],
+      [
+        "C",
+        171,
+        813.0499877929688
+      ]
+    ],
+    "start_i": 161,
+    "end_i": 171,
+    "sessions": 10,
+    "sessions_ago": 8,
+    "date_range": "30-Nov-2026 \u2192 14-Dec-2026",
+    "entry": 770.3,
+    "stop": 822.53,
+    "target": 724.6,
+    "explain": "Double top: A \u20b9816.0 \u2248 C \u20b9813.0 (diff 0.4%). Neckline B \u20b9770.3 (\u22125.3% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 779.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -65047,6 +65625,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "HEROMOTOCO",
+    "pattern": "Double Bottom",
+    "direction": "BULLISH",
+    "fit": 92.0,
+    "points": [
+      [
+        "A",
+        111,
+        5166.0
+      ],
+      [
+        "B",
+        160,
+        5848.0
+      ],
+      [
+        "C",
+        171,
+        5125.5
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        111,
+        5166.0
+      ],
+      [
+        "B",
+        160,
+        5848.0
+      ],
+      [
+        "C",
+        171,
+        5125.5
+      ]
+    ],
+    "start_i": 111,
+    "end_i": 171,
+    "sessions": 60,
+    "sessions_ago": 8,
+    "date_range": "15-Sep-2026 \u2192 14-Dec-2026",
+    "entry": 5848.0,
+    "stop": 5084.5,
+    "target": 6570.5,
+    "explain": "Double bottom: A \u20b95166.0 \u2248 C \u20b95125.5 (diff 0.8%). Neckline B \u20b95848.0 (+13.2% above troughs). Wait for daily close above neckline.",
+    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 5230.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "BAJAJFINSV",
     "pattern": "Double Bottom",
     "direction": "BULLISH",
@@ -65317,7 +65950,7 @@
     "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1598.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -65812,7 +66445,7 @@
     "rules": "Three higher lows (rising valleys) then break of recent high \u2014 bullish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1598.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -67047,61 +67680,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "DLF",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 86.0,
-    "points": [
-      [
-        "A",
-        161,
-        816.0
-      ],
-      [
-        "B",
-        165,
-        770.2999877929688
-      ],
-      [
-        "C",
-        171,
-        813.0499877929688
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        161,
-        816.0
-      ],
-      [
-        "B",
-        165,
-        770.2999877929688
-      ],
-      [
-        "C",
-        171,
-        813.0499877929688
-      ]
-    ],
-    "start_i": 161,
-    "end_i": 171,
-    "sessions": 10,
-    "sessions_ago": 8,
-    "date_range": "30-Nov-2026 \u2192 14-Dec-2026",
-    "entry": 770.3,
-    "stop": 822.53,
-    "target": 724.6,
-    "explain": "Double top: A \u20b9816.0 \u2248 C \u20b9813.0 (diff 0.4%). Neckline B \u20b9770.3 (\u22125.3% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "IOC",
     "pattern": "Triple Top",
     "direction": "BEARISH",
@@ -67881,7 +68459,7 @@
     "rules": "Three lower highs (falling peaks) then break of recent low \u2014 bearish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -67936,7 +68514,7 @@
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 779.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -68196,7 +68774,7 @@
     "rules": "B=0.382\u20130.618 XA; C=1.272\u20131.414 XA; D=0.786 XC.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1598.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -69796,7 +70374,7 @@
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1581.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -69851,7 +70429,7 @@
     "rules": "Three troughs at support; break above intervening highs.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4240.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -70370,7 +70948,7 @@
     "rules": "Flat resistance, rising lows; buy break of flat top.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -70393,7 +70971,7 @@
     "rules": "Flat support, falling highs; sell break of flat bottom.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -70586,7 +71164,7 @@
     "rules": "Flat support, falling highs; sell break of flat bottom.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1598.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -70862,61 +71440,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "TATACONSUM",
-    "pattern": "Triple Top",
-    "direction": "BEARISH",
-    "fit": 79.0,
-    "points": [
-      [
-        "P1",
-        158,
-        1185.800048828125
-      ],
-      [
-        "P2",
-        167,
-        1165.300048828125
-      ],
-      [
-        "P3",
-        171,
-        1166.199951171875
-      ]
-    ],
-    "points_abs": [
-      [
-        "P1",
-        158,
-        1185.800048828125
-      ],
-      [
-        "P2",
-        167,
-        1165.300048828125
-      ],
-      [
-        "P3",
-        171,
-        1166.199951171875
-      ]
-    ],
-    "start_i": 158,
-    "end_i": 171,
-    "sessions": 13,
-    "sessions_ago": 8,
-    "date_range": "25-Nov-2026 \u2192 14-Dec-2026",
-    "entry": 1108.2,
-    "stop": 1197.66,
-    "target": 1030.6,
-    "explain": "Triple top resistance ~\u20b91185.8. Break \u20b91108.2 confirms.",
-    "rules": "Three peaks at resistance; break below intervening lows.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "DABUR",
     "pattern": "Triple Top",
     "direction": "BEARISH",
@@ -71064,29 +71587,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "TATACONSUM",
-    "pattern": "Rising Wedge",
-    "direction": "BEARISH",
-    "fit": 78,
-    "points": [],
-    "points_abs": [],
-    "start_i": 132,
-    "end_i": 171,
-    "sessions": 39,
-    "sessions_ago": 8,
-    "date_range": "15-Oct-2026 \u2192 14-Dec-2026",
-    "entry": 1115.0,
-    "stop": 1177.86,
-    "target": 1019.8,
-    "explain": "Rising wedge (higher highs & lows, converging) \u2014 bias break lower.",
-    "rules": "Rising highs & lows, converging; usually bearish on break of lower line.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "PIDILITIND",
     "pattern": "Rising Wedge",
     "direction": "BEARISH",
@@ -71105,7 +71605,7 @@
     "rules": "Rising highs & lows, converging; usually bearish on break of lower line.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1581.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -71128,7 +71628,7 @@
     "rules": "Rising highs & lows, converging; usually bearish on break of lower line.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 779.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -71766,7 +72266,7 @@
     "rules": "Converging highs and lows; break either way; target \u2248 triangle height.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -71954,7 +72454,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1581.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -72064,7 +72564,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4240.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -72229,7 +72729,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 29500.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -72890,7 +73390,7 @@
     "rules": "Three troughs at support; break above intervening highs.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 5230.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -72969,6 +73469,29 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 859.8,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "BRITANNIA",
+    "pattern": "Broadening Bottom",
+    "direction": "BULLISH",
+    "fit": 72,
+    "points": [],
+    "points_abs": [],
+    "start_i": 140,
+    "end_i": 171,
+    "sessions": 31,
+    "sessions_ago": 8,
+    "date_range": "28-Oct-2026 \u2192 14-Dec-2026",
+    "entry": 5075.97,
+    "stop": 4565.36,
+    "target": 5493.4,
+    "explain": "Broadening bottom \u2014 expanding range; bias upside resolution.",
+    "rules": "Expanding swings at bottoms \u2014 volatile, often resolves up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -73093,6 +73616,29 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 222.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "COLPAL",
+    "pattern": "Broadening Bottom",
+    "direction": "BULLISH",
+    "fit": 72,
+    "points": [],
+    "points_abs": [],
+    "start_i": 132,
+    "end_i": 171,
+    "sessions": 39,
+    "sessions_ago": 8,
+    "date_range": "15-Oct-2026 \u2192 14-Dec-2026",
+    "entry": 1800.5,
+    "stop": 1605.83,
+    "target": 1962.39,
+    "explain": "Broadening bottom \u2014 expanding range; bias upside resolution.",
+    "rules": "Expanding swings at bottoms \u2014 volatile, often resolves up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1598.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -73285,7 +73831,7 @@
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -73360,7 +73906,7 @@
     "rules": "BC retraces 0.618\u20130.786 of AB; CD \u2248 1.0\u00d7AB (or 1.27/1.618). D is completion zone.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3725.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -73820,7 +74366,7 @@
     "rules": "Three higher lows (rising valleys) then break of recent high \u2014 bullish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 779.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -74371,6 +74917,61 @@
     "timeframe": "1 Hour",
     "interval": "1h",
     "live": 378.8,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "FEDERALBNK",
+    "pattern": "Double Bottom",
+    "direction": "BULLISH",
+    "fit": 93.0,
+    "points": [
+      [
+        "A",
+        106,
+        337.6000061035156
+      ],
+      [
+        "B",
+        162,
+        378.04998779296875
+      ],
+      [
+        "C",
+        170,
+        339.95001220703125
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        106,
+        337.6000061035156
+      ],
+      [
+        "B",
+        162,
+        378.04998779296875
+      ],
+      [
+        "C",
+        170,
+        339.95001220703125
+      ]
+    ],
+    "start_i": 106,
+    "end_i": 170,
+    "sessions": 64,
+    "sessions_ago": 9,
+    "date_range": "07-Sep-2026 \u2192 11-Dec-2026",
+    "entry": 378.05,
+    "stop": 334.9,
+    "target": 418.5,
+    "explain": "Double bottom: A \u20b9337.6 \u2248 C \u20b9340.0 (diff 0.7%). Neckline B \u20b9378.0 (+11.2% above troughs). Wait for daily close above neckline.",
+    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 341.1,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -75126,7 +75727,7 @@
       [
         "A",
         35,
-        65.29162898879528
+        65.29162142704516
       ],
       [
         "B",
@@ -75143,7 +75744,7 @@
       [
         "A",
         35,
-        65.29162898879528
+        65.29162142704516
       ],
       [
         "B",
@@ -75443,7 +76044,7 @@
     "rules": "Three higher lows (rising valleys) then break of recent high \u2014 bullish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4219.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -75908,61 +76509,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "FEDERALBNK",
-    "pattern": "Double Bottom",
-    "direction": "BULLISH",
-    "fit": 85.0,
-    "points": [
-      [
-        "A",
-        101,
-        341.54998779296875
-      ],
-      [
-        "B",
-        162,
-        378.04998779296875
-      ],
-      [
-        "C",
-        170,
-        339.95001220703125
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        101,
-        341.54998779296875
-      ],
-      [
-        "B",
-        162,
-        378.04998779296875
-      ],
-      [
-        "C",
-        170,
-        339.95001220703125
-      ]
-    ],
-    "start_i": 101,
-    "end_i": 170,
-    "sessions": 69,
-    "sessions_ago": 9,
-    "date_range": "31-Aug-2026 \u2192 11-Dec-2026",
-    "entry": 378.05,
-    "stop": 337.23,
-    "target": 416.15,
-    "explain": "Double bottom: A \u20b9341.5 \u2248 C \u20b9340.0 (diff 0.5%). Neckline B \u20b9378.0 (+10.7% above troughs). Wait for daily close above neckline.",
-    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "MOTHERSON",
     "pattern": "Triple Bottom",
     "direction": "BULLISH",
@@ -76123,7 +76669,7 @@
     "rules": "Three higher lows (rising valleys) then break of recent high \u2014 bullish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1140.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -76454,6 +77000,61 @@
     "timeframe": "Daily",
     "interval": "1d",
     "live": 316.2,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "NESTLEIND",
+    "pattern": "Double Bottom",
+    "direction": "BULLISH",
+    "fit": 83.0,
+    "points": [
+      [
+        "A",
+        151,
+        1254.4000244140625
+      ],
+      [
+        "B",
+        159,
+        1365.0
+      ],
+      [
+        "C",
+        170,
+        1274.0999755859375
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        151,
+        1254.4000244140625
+      ],
+      [
+        "B",
+        159,
+        1365.0
+      ],
+      [
+        "C",
+        170,
+        1274.0999755859375
+      ]
+    ],
+    "start_i": 151,
+    "end_i": 170,
+    "sessions": 19,
+    "sessions_ago": 9,
+    "date_range": "13-Nov-2026 \u2192 11-Dec-2026",
+    "entry": 1365.0,
+    "stop": 1244.36,
+    "target": 1475.6,
+    "explain": "Double bottom: A \u20b91254.4 \u2248 C \u20b91274.1 (diff 1.6%). Neckline B \u20b91365.0 (+7.1% above troughs). Wait for daily close above neckline.",
+    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -77312,7 +77913,7 @@
     "rules": "Flat resistance, rising lows; buy break of flat top.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 341.1,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -77638,7 +78239,7 @@
     "rules": "Three troughs at support; break above intervening highs.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -77776,29 +78377,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "BANKBARODA",
-    "pattern": "Rising Wedge",
-    "direction": "BEARISH",
-    "fit": 78,
-    "points": [],
-    "points_abs": [],
-    "start_i": 132,
-    "end_i": 170,
-    "sessions": 38,
-    "sessions_ago": 9,
-    "date_range": "15-Oct-2026 \u2192 11-Dec-2026",
-    "entry": 272.9,
-    "stop": 303.76,
-    "target": 221.25,
-    "explain": "Rising wedge (higher highs & lows, converging) \u2014 bias break lower.",
-    "rules": "Rising highs & lows, converging; usually bearish on break of lower line.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "HAVELLS",
     "pattern": "Double Bottom",
     "direction": "BULLISH",
@@ -77849,7 +78427,7 @@
     "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1017.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -77872,7 +78450,7 @@
     "rules": "Rising highs & lows, converging; usually bearish on break of lower line.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1017.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -78647,7 +79225,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -78812,7 +79390,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1140.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -79055,7 +79633,7 @@
     "rules": "Converging highs and lows; break either way; target \u2248 triangle height.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 341.1,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -79110,7 +79688,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1017.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -79165,7 +79743,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3725.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -79220,7 +79798,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 779.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -79605,7 +80183,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4219.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -80233,7 +80811,7 @@
     "rules": "Three troughs at support; break above intervening highs.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1140.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -80349,6 +80927,29 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 3430.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "HAVELLS",
+    "pattern": "Broadening Bottom",
+    "direction": "BULLISH",
+    "fit": 72,
+    "points": [],
+    "points_abs": [],
+    "start_i": 133,
+    "end_i": 170,
+    "sessions": 37,
+    "sessions_ago": 9,
+    "date_range": "16-Oct-2026 \u2192 11-Dec-2026",
+    "entry": 1162.17,
+    "stop": 1082.44,
+    "target": 1219.8,
+    "explain": "Broadening bottom \u2014 expanding range; bias upside resolution.",
+    "rules": "Expanding swings at bottoms \u2014 volatile, often resolves up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1017.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -80541,7 +81142,7 @@
     "rules": "Three troughs at support; break above intervening highs.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 341.1,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -80596,7 +81197,62 @@
     "rules": "Three troughs at support; break above intervening highs.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1017.7,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "PNB",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 96.0,
+    "points": [
+      [
+        "A",
+        155,
+        156.49000549316406
+      ],
+      [
+        "B",
+        165,
+        144.72999572753906
+      ],
+      [
+        "C",
+        169,
+        154.9499969482422
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        155,
+        156.49000549316406
+      ],
+      [
+        "B",
+        165,
+        144.72999572753906
+      ],
+      [
+        "C",
+        169,
+        154.9499969482422
+      ]
+    ],
+    "start_i": 155,
+    "end_i": 169,
+    "sessions": 14,
+    "sessions_ago": 10,
+    "date_range": "19-Nov-2026 \u2192 10-Dec-2026",
+    "entry": 144.73,
+    "stop": 157.74,
+    "target": 132.97,
+    "explain": "Double top: A \u20b9156.5 \u2248 C \u20b9154.9 (diff 1.0%). Neckline B \u20b9144.7 (\u22126.6% from peaks). Breakdown below neckline confirmed.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 142.49,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -81216,6 +81872,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "SIEMENS",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 94.0,
+    "points": [
+      [
+        "A",
+        151,
+        3752.89990234375
+      ],
+      [
+        "B",
+        154,
+        3472.10009765625
+      ],
+      [
+        "C",
+        169,
+        3758.5
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        151,
+        3752.89990234375
+      ],
+      [
+        "B",
+        154,
+        3472.10009765625
+      ],
+      [
+        "C",
+        169,
+        3758.5
+      ]
+    ],
+    "start_i": 151,
+    "end_i": 169,
+    "sessions": 18,
+    "sessions_ago": 10,
+    "date_range": "13-Nov-2026 \u2192 10-Dec-2026",
+    "entry": 3472.1,
+    "stop": 3788.57,
+    "target": 3185.7,
+    "explain": "Double top: A \u20b93752.9 \u2248 C \u20b93758.5 (diff 0.1%). Neckline B \u20b93472.1 (\u22127.5% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 3725.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "GAIL",
     "pattern": "Double Bottom",
     "direction": "BULLISH",
@@ -81616,7 +82327,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3725.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -81782,61 +82493,6 @@
     "timeframe": "1 Hour",
     "interval": "1h",
     "live": 586.3,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "SIEMENS",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 89.0,
-    "points": [
-      [
-        "A",
-        151,
-        3752.89990234375
-      ],
-      [
-        "B",
-        154,
-        3472.10009765625
-      ],
-      [
-        "C",
-        169,
-        3758.5
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        151,
-        3752.89990234375
-      ],
-      [
-        "B",
-        154,
-        3472.10009765625
-      ],
-      [
-        "C",
-        169,
-        3758.5
-      ]
-    ],
-    "start_i": 151,
-    "end_i": 169,
-    "sessions": 18,
-    "sessions_ago": 10,
-    "date_range": "13-Nov-2026 \u2192 10-Dec-2026",
-    "entry": 3472.1,
-    "stop": 3788.57,
-    "target": 3185.7,
-    "explain": "Double top: A \u20b93752.9 \u2248 C \u20b93758.5 (diff 0.1%). Neckline B \u20b93472.1 (\u22127.5% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -82406,7 +83062,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4219.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -86454,7 +87110,7 @@
     "rules": "Three higher lows (rising valleys) then break of recent high \u2014 bullish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 950.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -86652,7 +87308,7 @@
       [
         "A",
         32,
-        211.0586604039429
+        211.05869064306577
       ],
       [
         "B",
@@ -86669,7 +87325,7 @@
       [
         "A",
         32,
-        211.0586604039429
+        211.05869064306577
       ],
       [
         "B",
@@ -86860,6 +87516,61 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 5230.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "HAVELLS",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 93.0,
+    "points": [
+      [
+        "A",
+        114,
+        1132.4000244140625
+      ],
+      [
+        "B",
+        139,
+        999.2000122070312
+      ],
+      [
+        "C",
+        168,
+        1126.5
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        114,
+        1132.4000244140625
+      ],
+      [
+        "B",
+        139,
+        999.2000122070312
+      ],
+      [
+        "C",
+        168,
+        1126.5
+      ]
+    ],
+    "start_i": 114,
+    "end_i": 168,
+    "sessions": 54,
+    "sessions_ago": 11,
+    "date_range": "18-Sep-2026 \u2192 09-Dec-2026",
+    "entry": 999.2,
+    "stop": 1141.46,
+    "target": 866.0,
+    "explain": "Double top: A \u20b91132.4 \u2248 C \u20b91126.5 (diff 0.5%). Neckline B \u20b9999.2 (\u221211.3% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1017.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -87365,6 +88076,61 @@
     "timeframe": "1 Hour",
     "interval": "1h",
     "live": 1801.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "FEDERALBNK",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 89.0,
+    "points": [
+      [
+        "A",
+        104,
+        356.95001220703125
+      ],
+      [
+        "B",
+        123,
+        313.75
+      ],
+      [
+        "C",
+        168,
+        360.6499938964844
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        104,
+        356.95001220703125
+      ],
+      [
+        "B",
+        123,
+        313.75
+      ],
+      [
+        "C",
+        168,
+        360.6499938964844
+      ]
+    ],
+    "start_i": 104,
+    "end_i": 168,
+    "sessions": 64,
+    "sessions_ago": 11,
+    "date_range": "03-Sep-2026 \u2192 09-Dec-2026",
+    "entry": 313.75,
+    "stop": 363.54,
+    "target": 266.85,
+    "explain": "Double top: A \u20b9357.0 \u2248 C \u20b9360.6 (diff 1.0%). Neckline B \u20b9313.8 (\u221212.1% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 341.1,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -88194,7 +88960,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3430.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -88304,7 +89070,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1017.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -88765,61 +89531,6 @@
     "timeframe": "Daily",
     "interval": "1d",
     "live": 1739.5,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "HAVELLS",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 84.0,
-    "points": [
-      [
-        "A",
-        114,
-        1132.4000244140625
-      ],
-      [
-        "B",
-        139,
-        999.2000122070312
-      ],
-      [
-        "C",
-        168,
-        1126.5
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        114,
-        1132.4000244140625
-      ],
-      [
-        "B",
-        139,
-        999.2000122070312
-      ],
-      [
-        "C",
-        168,
-        1126.5
-      ]
-    ],
-    "start_i": 114,
-    "end_i": 168,
-    "sessions": 54,
-    "sessions_ago": 11,
-    "date_range": "18-Sep-2026 \u2192 09-Dec-2026",
-    "entry": 999.2,
-    "stop": 1141.46,
-    "target": 866.0,
-    "explain": "Double top: A \u20b91132.4 \u2248 C \u20b91126.5 (diff 0.5%). Neckline B \u20b9999.2 (\u221211.3% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -90287,7 +90998,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 341.1,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -90300,7 +91011,7 @@
       [
         "LS",
         73,
-        39916.57259357971
+        39916.568584859335
       ],
       [
         "H",
@@ -90317,7 +91028,7 @@
       [
         "LS",
         73,
-        39916.57259357971
+        39916.568584859335
       ],
       [
         "H",
@@ -90336,7 +91047,7 @@
     "sessions_ago": 11,
     "date_range": "18-May-2026 \u2192 05-Oct-2026",
     "entry": 33836.04,
-    "stop": 40315.74,
+    "stop": 40315.73,
     "target": 24268.2,
     "explain": "H&S head \u20b943403.9, neckline ~\u20b933836.0. Bearish on break below neckline.",
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
@@ -91819,61 +92530,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "DMART",
-    "pattern": "Triple Top",
-    "direction": "BEARISH",
-    "fit": 69.0,
-    "points": [
-      [
-        "P1",
-        149,
-        3484.10009765625
-      ],
-      [
-        "P2",
-        162,
-        3619.0
-      ],
-      [
-        "P3",
-        168,
-        3649.89990234375
-      ]
-    ],
-    "points_abs": [
-      [
-        "P1",
-        149,
-        3484.10009765625
-      ],
-      [
-        "P2",
-        162,
-        3619.0
-      ],
-      [
-        "P3",
-        168,
-        3649.89990234375
-      ]
-    ],
-    "start_i": 149,
-    "end_i": 168,
-    "sessions": 19,
-    "sessions_ago": 11,
-    "date_range": "11-Nov-2026 \u2192 09-Dec-2026",
-    "entry": 3400.0,
-    "stop": 3686.4,
-    "target": 3150.1,
-    "explain": "Triple top resistance ~\u20b93649.9. Break \u20b93400.0 confirms.",
-    "rules": "Three peaks at resistance; break below intervening lows.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "CANBK",
     "pattern": "ABCD",
     "direction": "BEARISH",
@@ -92020,6 +92676,61 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 12384.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "HEROMOTOCO",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 96.0,
+    "points": [
+      [
+        "A",
+        147,
+        5550.0
+      ],
+      [
+        "B",
+        154,
+        5233.5
+      ],
+      [
+        "C",
+        167,
+        5599.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        147,
+        5550.0
+      ],
+      [
+        "B",
+        154,
+        5233.5
+      ],
+      [
+        "C",
+        167,
+        5599.0
+      ]
+    ],
+    "start_i": 147,
+    "end_i": 167,
+    "sessions": 20,
+    "sessions_ago": 12,
+    "date_range": "06-Nov-2026 \u2192 08-Dec-2026",
+    "entry": 5233.5,
+    "stop": 5643.79,
+    "target": 4868.0,
+    "explain": "Double top: A \u20b95550.0 \u2248 C \u20b95599.0 (diff 0.9%). Neckline B \u20b95233.5 (\u22125.7% from peaks). Breakdown below neckline confirmed.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 5230.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -95434,7 +96145,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 5230.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -96354,61 +97065,6 @@
   },
   {
     "stock": "BRITANNIA",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 85.0,
-    "points": [
-      [
-        "A",
-        113,
-        5040.0
-      ],
-      [
-        "B",
-        140,
-        4499.89990234375
-      ],
-      [
-        "C",
-        167,
-        5019.5
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        113,
-        5040.0
-      ],
-      [
-        "B",
-        140,
-        4499.89990234375
-      ],
-      [
-        "C",
-        167,
-        5019.5
-      ]
-    ],
-    "start_i": 113,
-    "end_i": 167,
-    "sessions": 54,
-    "sessions_ago": 12,
-    "date_range": "17-Sep-2026 \u2192 08-Dec-2026",
-    "entry": 4499.9,
-    "stop": 5080.32,
-    "target": 3959.8,
-    "explain": "Double top: A \u20b95040.0 \u2248 C \u20b95019.5 (diff 0.4%). Neckline B \u20b94499.9 (\u221210.4% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "BRITANNIA",
     "pattern": "Head & Shoulders",
     "direction": "BEARISH",
     "fit": 85.0,
@@ -96458,7 +97114,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -96973,7 +97629,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -98981,61 +99637,6 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 291.8,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "HEROMOTOCO",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 80.0,
-    "points": [
-      [
-        "A",
-        147,
-        5550.0
-      ],
-      [
-        "B",
-        154,
-        5233.5
-      ],
-      [
-        "C",
-        167,
-        5599.0
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        147,
-        5550.0
-      ],
-      [
-        "B",
-        154,
-        5233.5
-      ],
-      [
-        "C",
-        167,
-        5599.0
-      ]
-    ],
-    "start_i": 147,
-    "end_i": 167,
-    "sessions": 20,
-    "sessions_ago": 12,
-    "date_range": "06-Nov-2026 \u2192 08-Dec-2026",
-    "entry": 5233.5,
-    "stop": 5643.79,
-    "target": 4868.0,
-    "explain": "Double top: A \u20b95550.0 \u2248 C \u20b95599.0 (diff 0.9%). Neckline B \u20b95233.5 (\u22125.7% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -102984,6 +103585,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "PIDILITIND",
+    "pattern": "Double Bottom",
+    "direction": "BULLISH",
+    "fit": 92.0,
+    "points": [
+      [
+        "A",
+        111,
+        1521.0999755859375
+      ],
+      [
+        "B",
+        157,
+        1630.0
+      ],
+      [
+        "C",
+        166,
+        1533.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        111,
+        1521.0999755859375
+      ],
+      [
+        "B",
+        157,
+        1630.0
+      ],
+      [
+        "C",
+        166,
+        1533.0
+      ]
+    ],
+    "start_i": 111,
+    "end_i": 166,
+    "sessions": 55,
+    "sessions_ago": 13,
+    "date_range": "15-Sep-2026 \u2192 07-Dec-2026",
+    "entry": 1630.0,
+    "stop": 1508.93,
+    "target": 1738.9,
+    "explain": "Double bottom: A \u20b91521.1 \u2248 C \u20b91533.0 (diff 0.8%). Neckline B \u20b91630.0 (+6.3% above troughs). Wait for daily close above neckline.",
+    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1581.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "INFY",
     "pattern": "Head & Shoulders",
     "direction": "BEARISH",
@@ -104339,7 +104995,7 @@
     "rules": "B=0.618 XA; D=0.786 XA; AB=CD symmetry. PRZ at D.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3725.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -107641,7 +108297,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 8335.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -107664,7 +108320,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 8335.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -109177,7 +109833,7 @@
     "rules": "Three troughs at support; break above intervening highs.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1581.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -109288,6 +109944,61 @@
     "timeframe": "1 Hour",
     "interval": "1h",
     "live": 849.3,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "BERGEPAINT",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 96.0,
+    "points": [
+      [
+        "A",
+        153,
+        482.79998779296875
+      ],
+      [
+        "B",
+        158,
+        458.0
+      ],
+      [
+        "C",
+        165,
+        484.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        153,
+        482.79998779296875
+      ],
+      [
+        "B",
+        158,
+        458.0
+      ],
+      [
+        "C",
+        165,
+        484.0
+      ]
+    ],
+    "start_i": 153,
+    "end_i": 165,
+    "sessions": 12,
+    "sessions_ago": 14,
+    "date_range": "17-Nov-2026 \u2192 04-Dec-2026",
+    "entry": 458.0,
+    "stop": 487.87,
+    "target": 432.0,
+    "explain": "Double top: A \u20b9482.8 \u2248 C \u20b9484.0 (diff 0.2%). Neckline B \u20b9458.0 (\u22125.1% from peaks). Breakdown below neckline confirmed.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 425.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -109452,7 +110163,7 @@
     "rules": "Three higher lows (rising valleys) then break of recent high \u2014 bullish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 294.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -109697,6 +110408,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "BAJAJ-AUTO",
+    "pattern": "Double Bottom",
+    "direction": "BULLISH",
+    "fit": 93.0,
+    "points": [
+      [
+        "A",
+        136,
+        9906.0
+      ],
+      [
+        "B",
+        150,
+        11173.0
+      ],
+      [
+        "C",
+        165,
+        9967.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        136,
+        9906.0
+      ],
+      [
+        "B",
+        150,
+        11173.0
+      ],
+      [
+        "C",
+        165,
+        9967.0
+      ]
+    ],
+    "start_i": 136,
+    "end_i": 165,
+    "sessions": 29,
+    "sessions_ago": 14,
+    "date_range": "22-Oct-2026 \u2192 04-Dec-2026",
+    "entry": 11173.0,
+    "stop": 9826.75,
+    "target": 12440.0,
+    "explain": "Double bottom: A \u20b99906.0 \u2248 C \u20b99967.0 (diff 0.6%). Neckline B \u20b911173.0 (+12.1% above troughs). Wait for daily close above neckline.",
+    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 10385.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "HINDCOPPER",
     "pattern": "Double Top",
     "direction": "BEARISH",
@@ -109857,7 +110623,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 5230.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -110353,61 +111119,6 @@
     "timeframe": "15 Min",
     "interval": "15m",
     "live": 8358.0,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "HEROMOTOCO",
-    "pattern": "Double Bottom",
-    "direction": "BULLISH",
-    "fit": 89.0,
-    "points": [
-      [
-        "A",
-        150,
-        5288.0
-      ],
-      [
-        "B",
-        160,
-        5848.0
-      ],
-      [
-        "C",
-        165,
-        5285.0
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        150,
-        5288.0
-      ],
-      [
-        "B",
-        160,
-        5848.0
-      ],
-      [
-        "C",
-        165,
-        5285.0
-      ]
-    ],
-    "start_i": 150,
-    "end_i": 165,
-    "sessions": 15,
-    "sessions_ago": 14,
-    "date_range": "12-Nov-2026 \u2192 04-Dec-2026",
-    "entry": 5848.0,
-    "stop": 5242.72,
-    "target": 6411.0,
-    "explain": "Double bottom: A \u20b95288.0 \u2248 C \u20b95285.0 (diff 0.1%). Neckline B \u20b95848.0 (+10.6% above troughs). Wait for daily close above neckline.",
-    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -111692,7 +112403,7 @@
     "rules": "B=0.786 XA; D=1.27\u20131.618 XA extension beyond X.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 779.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -112037,61 +112748,6 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 2130.5,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "BAJAJ-AUTO",
-    "pattern": "Double Bottom",
-    "direction": "BULLISH",
-    "fit": 83.0,
-    "points": [
-      [
-        "A",
-        136,
-        9906.0
-      ],
-      [
-        "B",
-        150,
-        11173.0
-      ],
-      [
-        "C",
-        165,
-        9967.0
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        136,
-        9906.0
-      ],
-      [
-        "B",
-        150,
-        11173.0
-      ],
-      [
-        "C",
-        165,
-        9967.0
-      ]
-    ],
-    "start_i": 136,
-    "end_i": 165,
-    "sessions": 29,
-    "sessions_ago": 14,
-    "date_range": "22-Oct-2026 \u2192 04-Dec-2026",
-    "entry": 11173.0,
-    "stop": 9826.75,
-    "target": 12440.0,
-    "explain": "Double bottom: A \u20b99906.0 \u2248 C \u20b99967.0 (diff 0.6%). Neckline B \u20b911173.0 (+12.1% above troughs). Wait for daily close above neckline.",
-    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -114017,7 +114673,7 @@
       [
         "B",
         32,
-        211.0586604039429
+        211.05869064306577
       ],
       [
         "C",
@@ -114034,7 +114690,7 @@
       [
         "B",
         32,
-        211.0586604039429
+        211.05869064306577
       ],
       [
         "C",
@@ -114165,6 +114821,61 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 1140.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "CUMMINSIND",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 93.0,
+    "points": [
+      [
+        "A",
+        151,
+        4425.60009765625
+      ],
+      [
+        "B",
+        154,
+        3965.0
+      ],
+      [
+        "C",
+        164,
+        4430.5
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        151,
+        4425.60009765625
+      ],
+      [
+        "B",
+        154,
+        3965.0
+      ],
+      [
+        "C",
+        164,
+        4430.5
+      ]
+    ],
+    "start_i": 151,
+    "end_i": 164,
+    "sessions": 13,
+    "sessions_ago": 15,
+    "date_range": "13-Nov-2026 \u2192 03-Dec-2026",
+    "entry": 3965.0,
+    "stop": 4465.94,
+    "target": 3499.5,
+    "explain": "Double top: A \u20b94425.6 \u2248 C \u20b94430.5 (diff 0.1%). Neckline B \u20b93965.0 (\u221210.4% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 4219.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -114910,7 +115621,7 @@
     "rules": "B<0.618 XA (often 0.382\u20130.50); D=0.886 XA.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -114966,61 +115677,6 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 2180.0,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "CUMMINSIND",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 88.0,
-    "points": [
-      [
-        "A",
-        151,
-        4425.60009765625
-      ],
-      [
-        "B",
-        154,
-        3965.0
-      ],
-      [
-        "C",
-        164,
-        4430.5
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        151,
-        4425.60009765625
-      ],
-      [
-        "B",
-        154,
-        3965.0
-      ],
-      [
-        "C",
-        164,
-        4430.5
-      ]
-    ],
-    "start_i": 151,
-    "end_i": 164,
-    "sessions": 13,
-    "sessions_ago": 15,
-    "date_range": "13-Nov-2026 \u2192 03-Dec-2026",
-    "entry": 3965.0,
-    "stop": 4465.94,
-    "target": 3499.5,
-    "explain": "Double top: A \u20b94425.6 \u2248 C \u20b94430.5 (diff 0.1%). Neckline B \u20b93965.0 (\u221210.4% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -115185,7 +115841,7 @@
     "rules": "Three higher lows (rising valleys) then break of recent high \u2014 bullish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -116533,7 +117189,7 @@
       [
         "A",
         57,
-        432.7524778812694
+        432.7524443086601
       ],
       [
         "B",
@@ -116550,7 +117206,7 @@
       [
         "A",
         57,
-        432.7524778812694
+        432.7524443086601
       ],
       [
         "B",
@@ -117176,7 +117832,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -117387,7 +118043,7 @@
     "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -117465,7 +118121,7 @@
     "rules": "Three troughs at support; break above intervening highs.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -117630,7 +118286,7 @@
     "rules": "Three higher lows (rising valleys) then break of recent high \u2014 bullish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 9457.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -117685,7 +118341,7 @@
     "rules": "Three higher lows (rising valleys) then break of recent high \u2014 bullish structure shift.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 8335.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -117698,7 +118354,7 @@
       [
         "A",
         45,
-        257.1684676058152
+        257.1684374528773
       ],
       [
         "B",
@@ -117715,7 +118371,7 @@
       [
         "A",
         45,
-        257.1684676058152
+        257.1684374528773
       ],
       [
         "B",
@@ -117851,6 +118507,61 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 377.5,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "EICHERMOT",
+    "pattern": "Double Bottom",
+    "direction": "BULLISH",
+    "fit": 92.0,
+    "points": [
+      [
+        "A",
+        93,
+        7947.5
+      ],
+      [
+        "B",
+        158,
+        8360.0
+      ],
+      [
+        "C",
+        163,
+        7890.5
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        93,
+        7947.5
+      ],
+      [
+        "B",
+        158,
+        8360.0
+      ],
+      [
+        "C",
+        163,
+        7890.5
+      ]
+    ],
+    "start_i": 93,
+    "end_i": 163,
+    "sessions": 70,
+    "sessions_ago": 16,
+    "date_range": "19-Aug-2026 \u2192 02-Dec-2026",
+    "entry": 8360.0,
+    "stop": 7827.38,
+    "target": 8829.5,
+    "explain": "Double bottom: A \u20b97947.5 \u2248 C \u20b97890.5 (diff 0.7%). Neckline B \u20b98360.0 (+5.2% above troughs). Wait for daily close above neckline.",
+    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 8335.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -118138,7 +118849,7 @@
       [
         "LS",
         78,
-        173.18241746423865
+        173.18240170932972
       ],
       [
         "H",
@@ -118155,7 +118866,7 @@
       [
         "LS",
         78,
-        173.18241746423865
+        173.18240170932972
       ],
       [
         "H",
@@ -118918,7 +119629,7 @@
     "rules": "Very strong advance (\u226530\u201350% pole) then tight flag; high historical reliability when strict.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 142.49,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -119798,61 +120509,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "EICHERMOT",
-    "pattern": "Double Bottom",
-    "direction": "BULLISH",
-    "fit": 81.0,
-    "points": [
-      [
-        "A",
-        93,
-        7947.5
-      ],
-      [
-        "B",
-        158,
-        8360.0
-      ],
-      [
-        "C",
-        163,
-        7890.5
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        93,
-        7947.5
-      ],
-      [
-        "B",
-        158,
-        8360.0
-      ],
-      [
-        "C",
-        163,
-        7890.5
-      ]
-    ],
-    "start_i": 93,
-    "end_i": 163,
-    "sessions": 70,
-    "sessions_ago": 16,
-    "date_range": "19-Aug-2026 \u2192 02-Dec-2026",
-    "entry": 8360.0,
-    "stop": 7827.38,
-    "target": 8829.5,
-    "explain": "Double bottom: A \u20b97947.5 \u2248 C \u20b97890.5 (diff 0.7%). Neckline B \u20b98360.0 (+5.2% above troughs). Wait for daily close above neckline.",
-    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "HAVELLS",
     "pattern": "Three Rising Valleys",
     "direction": "BULLISH",
@@ -120527,7 +121183,7 @@
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 8335.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -120705,7 +121361,7 @@
       [
         "P1",
         78,
-        173.18241746423865
+        173.18240170932972
       ],
       [
         "P2",
@@ -120722,7 +121378,7 @@
       [
         "P1",
         78,
-        173.18241746423865
+        173.18240170932972
       ],
       [
         "P2",
@@ -121303,6 +121959,61 @@
     "timeframe": "1 Hour",
     "interval": "1h",
     "live": 3718.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "COLPAL",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 92.0,
+    "points": [
+      [
+        "A",
+        128,
+        1840.8050620427587
+      ],
+      [
+        "B",
+        140,
+        1553.096202993522
+      ],
+      [
+        "C",
+        162,
+        1833.9000244140625
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        128,
+        1840.8050620427587
+      ],
+      [
+        "B",
+        140,
+        1553.096202993522
+      ],
+      [
+        "C",
+        162,
+        1833.9000244140625
+      ]
+    ],
+    "start_i": 128,
+    "end_i": 162,
+    "sessions": 34,
+    "sessions_ago": 17,
+    "date_range": "09-Oct-2026 \u2192 01-Dec-2026",
+    "entry": 1553.1,
+    "stop": 1855.53,
+    "target": 1265.39,
+    "explain": "Double top: A \u20b91840.8 \u2248 C \u20b91833.9 (diff 0.4%). Neckline B \u20b91553.1 (\u221215.3% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1598.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -122909,61 +123620,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "JSWSTEEL",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 85.0,
-    "points": [
-      [
-        "A",
-        99,
-        1351.0
-      ],
-      [
-        "B",
-        131,
-        1158.0
-      ],
-      [
-        "C",
-        162,
-        1355.9000244140625
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        99,
-        1351.0
-      ],
-      [
-        "B",
-        131,
-        1158.0
-      ],
-      [
-        "C",
-        162,
-        1355.9000244140625
-      ]
-    ],
-    "start_i": 99,
-    "end_i": 162,
-    "sessions": 63,
-    "sessions_ago": 17,
-    "date_range": "27-Aug-2026 \u2192 01-Dec-2026",
-    "entry": 1158.0,
-    "stop": 1366.75,
-    "target": 960.1,
-    "explain": "Double top: A \u20b91351.0 \u2248 C \u20b91355.9 (diff 0.4%). Neckline B \u20b91158.0 (\u221214.3% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "ADANIENT",
     "pattern": "Butterfly",
     "direction": "BULLISH",
@@ -123165,61 +123821,6 @@
     "timeframe": "1 Hour",
     "interval": "1h",
     "live": 140.59,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "COLPAL",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 85.0,
-    "points": [
-      [
-        "A",
-        128,
-        1840.8050620427587
-      ],
-      [
-        "B",
-        140,
-        1553.096202993522
-      ],
-      [
-        "C",
-        162,
-        1833.9000244140625
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        128,
-        1840.8050620427587
-      ],
-      [
-        "B",
-        140,
-        1553.096202993522
-      ],
-      [
-        "C",
-        162,
-        1833.9000244140625
-      ]
-    ],
-    "start_i": 128,
-    "end_i": 162,
-    "sessions": 34,
-    "sessions_ago": 17,
-    "date_range": "09-Oct-2026 \u2192 01-Dec-2026",
-    "entry": 1553.1,
-    "stop": 1855.53,
-    "target": 1265.39,
-    "explain": "Double top: A \u20b91840.8 \u2248 C \u20b91833.9 (diff 0.4%). Neckline B \u20b91553.1 (\u221215.3% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -123782,61 +124383,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "TVSMOTOR",
-    "pattern": "Double Bottom",
-    "direction": "BULLISH",
-    "fit": 83.0,
-    "points": [
-      [
-        "A",
-        96,
-        4326.39990234375
-      ],
-      [
-        "B",
-        149,
-        4636.10009765625
-      ],
-      [
-        "C",
-        162,
-        4302.0
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        96,
-        4326.39990234375
-      ],
-      [
-        "B",
-        149,
-        4636.10009765625
-      ],
-      [
-        "C",
-        162,
-        4302.0
-      ]
-    ],
-    "start_i": 96,
-    "end_i": 162,
-    "sessions": 66,
-    "sessions_ago": 17,
-    "date_range": "24-Aug-2026 \u2192 01-Dec-2026",
-    "entry": 4636.1,
-    "stop": 4267.58,
-    "target": 4970.2,
-    "explain": "Double bottom: A \u20b94326.4 \u2248 C \u20b94302.0 (diff 0.6%). Neckline B \u20b94636.1 (+7.2% above troughs). Wait for daily close above neckline.",
-    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "AUBANK",
     "pattern": "Triple Bottom",
     "direction": "BULLISH",
@@ -124315,7 +124861,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 142.49,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -124338,7 +124884,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 142.49,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -127187,7 +127733,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 294.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -128960,7 +129506,7 @@
     "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 425.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -129240,7 +129786,7 @@
     "rules": "B<0.618 XA (often 0.382\u20130.50); D=0.886 XA.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1581.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -129835,7 +130381,7 @@
     "rules": "B=0.786 XA; D=1.27\u20131.618 XA extension beyond X.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 142.49,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -129910,7 +130456,7 @@
     "rules": "B=0.382\u20130.618 XA; D\u22481.618 XA (extreme PRZ).",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 142.49,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -130629,7 +131175,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 29500.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -130652,7 +131198,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 29500.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -130973,7 +131519,7 @@
       [
         "H",
         74,
-        121784.58540957706
+        121784.57768696321
       ],
       [
         "RS",
@@ -130990,7 +131536,7 @@
       [
         "H",
         74,
-        121784.58540957706
+        121784.57768696321
       ],
       [
         "RS",
@@ -131003,9 +131549,9 @@
     "sessions": 20,
     "sessions_ago": 19,
     "date_range": "23-Mar-2026 \u2192 10-Aug-2026",
-    "entry": 140546.4,
+    "entry": 140546.39,
     "stop": 122004.64,
-    "target": 159308.22,
+    "target": 159308.2,
     "explain": "Inverse H&S head \u20b9121784.6, neckline ~\u20b9140546.4. Bullish on break above neckline.",
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Weekly",
@@ -133165,7 +133711,7 @@
     "sessions_ago": 20,
     "date_range": "09-Mar-2026 \u2192 03-Aug-2026",
     "entry": 43403.88,
-    "stop": 38796.76,
+    "stop": 38796.77,
     "target": 53111.58,
     "explain": "Flag: pole +32.5%, flag range \u20b94607.1. Buy above \u20b943403.9.",
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
@@ -133188,7 +133734,7 @@
     "sessions_ago": 20,
     "date_range": "09-Mar-2026 \u2192 03-Aug-2026",
     "entry": 43403.88,
-    "stop": 38796.76,
+    "stop": 38796.77,
     "target": 53111.58,
     "explain": "Pennant: pole +32.5%, flag range \u20b94607.1. Buy above \u20b943403.9.",
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
@@ -133211,7 +133757,7 @@
     "sessions_ago": 20,
     "date_range": "09-Mar-2026 \u2192 03-Aug-2026",
     "entry": 43403.88,
-    "stop": 38796.76,
+    "stop": 38796.77,
     "target": 53111.58,
     "explain": "High & Tight Flag: pole +32.5%, flag range \u20b94607.1. Buy above \u20b943403.9.",
     "rules": "Very strong advance (\u226530\u201350% pole) then tight flag; high historical reliability when strict.",
@@ -135322,7 +135868,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4219.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -135345,7 +135891,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4219.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -135423,7 +135969,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 130485.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -135446,7 +135992,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 130485.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -136107,7 +136653,7 @@
       [
         "A",
         58,
-        372.30528998662965
+        372.3053216511771
       ],
       [
         "B",
@@ -136124,7 +136670,7 @@
       [
         "A",
         58,
-        372.30528998662965
+        372.3053216511771
       ],
       [
         "B",
@@ -136150,6 +136696,61 @@
     "timeframe": "Weekly",
     "interval": "1wk",
     "live": 279.85,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "TVSMOTOR",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 95.0,
+    "points": [
+      [
+        "A",
+        149,
+        4636.10009765625
+      ],
+      [
+        "B",
+        154,
+        4360.0
+      ],
+      [
+        "C",
+        158,
+        4635.39990234375
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        149,
+        4636.10009765625
+      ],
+      [
+        "B",
+        154,
+        4360.0
+      ],
+      [
+        "C",
+        158,
+        4635.39990234375
+      ]
+    ],
+    "start_i": 149,
+    "end_i": 158,
+    "sessions": 9,
+    "sessions_ago": 21,
+    "date_range": "11-Nov-2026 \u2192 25-Nov-2026",
+    "entry": 4360.0,
+    "stop": 4673.19,
+    "target": 4083.9,
+    "explain": "Double top: A \u20b94636.1 \u2248 C \u20b94635.4 (diff 0.0%). Neckline B \u20b94360.0 (\u22125.9% from peaks). Breakdown below neckline confirmed.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 4240.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -136535,61 +137136,6 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 2130.5,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "TVSMOTOR",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 89.0,
-    "points": [
-      [
-        "A",
-        149,
-        4636.10009765625
-      ],
-      [
-        "B",
-        154,
-        4360.0
-      ],
-      [
-        "C",
-        158,
-        4635.39990234375
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        149,
-        4636.10009765625
-      ],
-      [
-        "B",
-        154,
-        4360.0
-      ],
-      [
-        "C",
-        158,
-        4635.39990234375
-      ]
-    ],
-    "start_i": 149,
-    "end_i": 158,
-    "sessions": 9,
-    "sessions_ago": 21,
-    "date_range": "11-Nov-2026 \u2192 25-Nov-2026",
-    "entry": 4360.0,
-    "stop": 4673.19,
-    "target": 4083.9,
-    "explain": "Double top: A \u20b94636.1 \u2248 C \u20b94635.4 (diff 0.0%). Neckline B \u20b94360.0 (\u22125.9% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -137785,7 +138331,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 341.1,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -142015,7 +142561,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 10385.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -142889,7 +143435,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 294.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -142912,7 +143458,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 294.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -142935,7 +143481,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1017.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -142958,7 +143504,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1017.7,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -142981,7 +143527,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4240.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -143004,7 +143550,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4240.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -146021,7 +146567,7 @@
     "rules": "B\u22480.886 XA; D\u22481.618 XA.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 142.49,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -148374,6 +148920,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "SIEMENS",
+    "pattern": "Double Bottom",
+    "direction": "BULLISH",
+    "fit": 89.0,
+    "points": [
+      [
+        "A",
+        128,
+        3502.0
+      ],
+      [
+        "B",
+        131,
+        3780.0
+      ],
+      [
+        "C",
+        154,
+        3472.10009765625
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        128,
+        3502.0
+      ],
+      [
+        "B",
+        131,
+        3780.0
+      ],
+      [
+        "C",
+        154,
+        3472.10009765625
+      ]
+    ],
+    "start_i": 128,
+    "end_i": 154,
+    "sessions": 26,
+    "sessions_ago": 25,
+    "date_range": "09-Oct-2026 \u2192 18-Nov-2026",
+    "entry": 3780.0,
+    "stop": 3444.32,
+    "target": 4087.9,
+    "explain": "Double bottom: A \u20b93502.0 \u2248 C \u20b93472.1 (diff 0.9%). Neckline B \u20b93780.0 (+7.9% above troughs). Wait for daily close above neckline.",
+    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 3725.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "IRCTC",
     "pattern": "Inverse H&S",
     "direction": "BULLISH",
@@ -149414,7 +150015,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4691.6,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -149804,7 +150405,7 @@
     "rules": "B=0.786 XA; D=1.27\u20131.618 XA extension beyond X.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4240.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -149879,7 +150480,7 @@
     "rules": "B=0.382\u20130.618 XA; D\u22481.618 XA (extreme PRZ).",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4240.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -149980,7 +150581,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1598.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -150371,61 +150972,6 @@
     "timeframe": "30 Min",
     "interval": "30m",
     "live": 583.15,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "PIDILITIND",
-    "pattern": "Double Bottom",
-    "direction": "BULLISH",
-    "fit": 84.0,
-    "points": [
-      [
-        "A",
-        111,
-        1521.0999755859375
-      ],
-      [
-        "B",
-        149,
-        1609.0
-      ],
-      [
-        "C",
-        154,
-        1516.0
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        111,
-        1521.0999755859375
-      ],
-      [
-        "B",
-        149,
-        1609.0
-      ],
-      [
-        "C",
-        154,
-        1516.0
-      ]
-    ],
-    "start_i": 111,
-    "end_i": 154,
-    "sessions": 43,
-    "sessions_ago": 25,
-    "date_range": "15-Sep-2026 \u2192 18-Nov-2026",
-    "entry": 1609.0,
-    "stop": 1503.87,
-    "target": 1702.0,
-    "explain": "Double bottom: A \u20b91521.1 \u2248 C \u20b91516.0 (diff 0.3%). Neckline B \u20b91609.0 (+5.8% above troughs). Wait for daily close above neckline.",
-    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -150894,7 +151440,7 @@
       [
         "LS",
         58,
-        372.30528998662965
+        372.3053216511771
       ],
       [
         "H",
@@ -150911,7 +151457,7 @@
       [
         "LS",
         58,
-        372.30528998662965
+        372.3053216511771
       ],
       [
         "H",
@@ -151190,7 +151736,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1581.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -151213,7 +151759,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1581.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -151282,7 +151828,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 779.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -151305,7 +151851,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 779.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -151328,7 +151874,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 950.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -151351,7 +151897,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 950.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -151590,62 +152136,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "SIEMENS",
-    "pattern": "Double Bottom",
-    "direction": "BULLISH",
-    "fit": 78.0,
-    "points": [
-      [
-        "A",
-        128,
-        3502.0
-      ],
-      [
-        "B",
-        131,
-        3780.0
-      ],
-      [
-        "C",
-        154,
-        3472.10009765625
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        128,
-        3502.0
-      ],
-      [
-        "B",
-        131,
-        3780.0
-      ],
-      [
-        "C",
-        154,
-        3472.10009765625
-      ]
-    ],
-    "start_i": 128,
-    "end_i": 154,
-    "sessions": 26,
-    "sessions_ago": 25,
-    "date_range": "09-Oct-2026 \u2192 18-Nov-2026",
-    "entry": 3780.0,
-    "stop": 3444.32,
-    "target": 4087.9,
-    "explain": "Double bottom: A \u20b93502.0 \u2248 C \u20b93472.1 (diff 0.9%). Neckline B \u20b93780.0 (+7.9% above troughs). Wait for daily close above neckline.",
-    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
+    "live": 1581.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -151668,7 +152159,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3430.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -151691,7 +152182,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3430.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -152745,61 +153236,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "BERGEPAINT",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 87.0,
-    "points": [
-      [
-        "A",
-        131,
-        482.3500061035156
-      ],
-      [
-        "B",
-        140,
-        458.0
-      ],
-      [
-        "C",
-        153,
-        482.79998779296875
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        131,
-        482.3500061035156
-      ],
-      [
-        "B",
-        140,
-        458.0
-      ],
-      [
-        "C",
-        153,
-        482.79998779296875
-      ]
-    ],
-    "start_i": 131,
-    "end_i": 153,
-    "sessions": 22,
-    "sessions_ago": 26,
-    "date_range": "14-Oct-2026 \u2192 17-Nov-2026",
-    "entry": 458.0,
-    "stop": 486.66,
-    "target": 433.2,
-    "explain": "Double top: A \u20b9482.4 \u2248 C \u20b9482.8 (diff 0.1%). Neckline B \u20b9458.0 (\u22125.0% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "DIXON",
     "pattern": "Inverse H&S",
     "direction": "BULLISH",
@@ -153316,7 +153752,7 @@
       [
         "LS",
         57,
-        1975.6030709641946
+        1975.6033058679504
       ],
       [
         "H",
@@ -153333,7 +153769,7 @@
       [
         "LS",
         57,
-        1975.6030709641946
+        1975.6033058679504
       ],
       [
         "H",
@@ -153649,7 +154085,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -153672,7 +154108,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -153878,7 +154314,7 @@
       [
         "LS",
         61,
-        306.6899304395265
+        306.68989858843105
       ],
       [
         "H",
@@ -153895,7 +154331,7 @@
       [
         "LS",
         61,
-        306.6899304395265
+        306.68989858843105
       ],
       [
         "H",
@@ -157168,7 +157604,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -157347,7 +157783,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1140.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -157370,7 +157806,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1140.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -157823,7 +158259,7 @@
     "rules": "BC retraces 0.618\u20130.786 of AB; CD \u2248 1.0\u00d7AB (or 1.27/1.618). D is completion zone.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 10385.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -158853,7 +159289,7 @@
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 29500.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -159147,7 +159583,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 9457.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -159170,7 +159606,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 9457.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -159492,6 +159928,61 @@
     "timeframe": "Daily",
     "interval": "1d",
     "live": 3211.0,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
+    "stock": "PIDILITIND",
+    "pattern": "Double Top",
+    "direction": "BEARISH",
+    "fit": 90.0,
+    "points": [
+      [
+        "A",
+        114,
+        1598.9000244140625
+      ],
+      [
+        "B",
+        141,
+        1342.300048828125
+      ],
+      [
+        "C",
+        149,
+        1609.0
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        114,
+        1598.9000244140625
+      ],
+      [
+        "B",
+        141,
+        1342.300048828125
+      ],
+      [
+        "C",
+        149,
+        1609.0
+      ]
+    ],
+    "start_i": 114,
+    "end_i": 149,
+    "sessions": 35,
+    "sessions_ago": 30,
+    "date_range": "18-Sep-2026 \u2192 11-Nov-2026",
+    "entry": 1342.3,
+    "stop": 1621.87,
+    "target": 1075.6,
+    "explain": "Double top: A \u20b91598.9 \u2248 C \u20b91609.0 (diff 0.6%). Neckline B \u20b91342.3 (\u221216.0% from peaks). Wait for daily close below neckline.",
+    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 1581.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -159896,7 +160387,7 @@
     "rules": "B=0.382\u20130.618 XA; D\u22481.618 XA (extreme PRZ).",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 950.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -160157,61 +160648,6 @@
     "timeframe": "1 Hour",
     "interval": "1h",
     "live": 7097.0,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "PIDILITIND",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 80.0,
-    "points": [
-      [
-        "A",
-        114,
-        1598.9000244140625
-      ],
-      [
-        "B",
-        141,
-        1342.300048828125
-      ],
-      [
-        "C",
-        149,
-        1609.0
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        114,
-        1598.9000244140625
-      ],
-      [
-        "B",
-        141,
-        1342.300048828125
-      ],
-      [
-        "C",
-        149,
-        1609.0
-      ]
-    ],
-    "start_i": 114,
-    "end_i": 149,
-    "sessions": 35,
-    "sessions_ago": 30,
-    "date_range": "18-Sep-2026 \u2192 11-Nov-2026",
-    "entry": 1342.3,
-    "stop": 1621.87,
-    "target": 1075.6,
-    "explain": "Double top: A \u20b91598.9 \u2248 C \u20b91609.0 (diff 0.6%). Neckline B \u20b91342.3 (\u221216.0% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -166438,7 +166874,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3725.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -166461,7 +166897,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3725.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -167584,7 +168020,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1598.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -167607,7 +168043,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1598.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -167950,7 +168386,7 @@
     "rules": "B=0.618 XA; D=0.786 XA; AB=CD symmetry. PRZ at D.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 10385.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -169117,61 +169553,6 @@
     "extra_patterns": []
   },
   {
-    "stock": "PNB",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 85.0,
-    "points": [
-      [
-        "A",
-        134,
-        125.22000122070312
-      ],
-      [
-        "B",
-        138,
-        118.19999694824219
-      ],
-      [
-        "C",
-        142,
-        125.08999633789062
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        134,
-        125.22000122070312
-      ],
-      [
-        "B",
-        138,
-        118.19999694824219
-      ],
-      [
-        "C",
-        142,
-        125.08999633789062
-      ]
-    ],
-    "start_i": 134,
-    "end_i": 142,
-    "sessions": 8,
-    "sessions_ago": 37,
-    "date_range": "19-Oct-2026 \u2192 30-Oct-2026",
-    "entry": 118.2,
-    "stop": 126.22,
-    "target": 111.18,
-    "explain": "Double top: A \u20b9125.2 \u2248 C \u20b9125.1 (diff 0.1%). Neckline B \u20b9118.2 (\u22125.5% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
     "stock": "TCS",
     "pattern": "High & Tight Flag",
     "direction": "BULLISH",
@@ -169265,7 +169646,7 @@
     "rules": "B=0.382\u20130.618 XA; C=1.272\u20131.414 XA; D=0.786 XC.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 5230.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -169464,7 +169845,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -169487,7 +169868,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1281.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -169608,7 +169989,7 @@
     "rules": "BC retraces 0.618\u20130.786 of AB; CD \u2248 1.0\u00d7AB (or 1.27/1.618). D is completion zone.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 5230.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -170871,7 +171252,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 341.1,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -170894,7 +171275,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 341.1,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -171809,7 +172190,7 @@
     "rules": "B=0.786 XA; D=1.27\u20131.618 XA extension beyond X.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 3725.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -172089,7 +172470,7 @@
     "rules": "B=0.382\u20130.618 XA; C=1.272\u20131.414 XA; D=0.786 XC.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 29500.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -172219,7 +172600,7 @@
     "rules": "C extends 1.13\u20131.618 XA; D=0.886\u20131.13 XC.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 29500.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -172274,7 +172655,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 425.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -173624,7 +174005,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 4240.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -174015,6 +174396,61 @@
     "extra_patterns": []
   },
   {
+    "stock": "DLF",
+    "pattern": "Double Bottom",
+    "direction": "BULLISH",
+    "fit": 92.0,
+    "points": [
+      [
+        "A",
+        123,
+        650.5499877929688
+      ],
+      [
+        "B",
+        134,
+        685.8499755859375
+      ],
+      [
+        "C",
+        137,
+        647.5999755859375
+      ]
+    ],
+    "points_abs": [
+      [
+        "A",
+        123,
+        650.5499877929688
+      ],
+      [
+        "B",
+        134,
+        685.8499755859375
+      ],
+      [
+        "C",
+        137,
+        647.5999755859375
+      ]
+    ],
+    "start_i": 123,
+    "end_i": 137,
+    "sessions": 14,
+    "sessions_ago": 42,
+    "date_range": "01-Oct-2026 \u2192 23-Oct-2026",
+    "entry": 685.85,
+    "stop": 642.42,
+    "target": 724.1,
+    "explain": "Double bottom: A \u20b9650.5 \u2248 C \u20b9647.6 (diff 0.5%). Neckline B \u20b9685.8 (+5.4% above troughs). Breakout above neckline confirmed.",
+    "rules": "Two troughs ~same low; neckline = peak between; confirm close above; target = height up.",
+    "timeframe": "Daily",
+    "interval": "1d",
+    "live": 779.2,
+    "gap_pct": 0,
+    "extra_patterns": []
+  },
+  {
     "stock": "TATAPOWER",
     "pattern": "Inverse H&S",
     "direction": "BULLISH",
@@ -174285,7 +174721,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 779.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -174545,7 +174981,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 8335.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -175165,7 +175601,7 @@
     "rules": "LS, deeper head, RS; neckline break up; target = neckline\u2212head up.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 1309.4,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -176037,7 +176473,7 @@
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 10385.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -176060,7 +176496,7 @@
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 10385.0,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -176577,7 +177013,7 @@
     "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 294.5,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -177322,7 +177758,7 @@
     "rules": "C extends 1.13\u20131.618 XA; D=0.886\u20131.13 XC.",
     "timeframe": "Daily",
     "interval": "1d",
-    "live": NaN,
+    "live": 779.2,
     "gap_pct": 0,
     "extra_patterns": []
   },
@@ -177378,61 +177814,6 @@
     "timeframe": "15 Min",
     "interval": "15m",
     "live": 292.35,
-    "gap_pct": 0,
-    "extra_patterns": []
-  },
-  {
-    "stock": "FEDERALBNK",
-    "pattern": "Double Top",
-    "direction": "BEARISH",
-    "fit": 80.0,
-    "points": [
-      [
-        "A",
-        104,
-        356.95001220703125
-      ],
-      [
-        "B",
-        123,
-        313.75
-      ],
-      [
-        "C",
-        134,
-        355.5
-      ]
-    ],
-    "points_abs": [
-      [
-        "A",
-        104,
-        356.95001220703125
-      ],
-      [
-        "B",
-        123,
-        313.75
-      ],
-      [
-        "C",
-        134,
-        355.5
-      ]
-    ],
-    "start_i": 104,
-    "end_i": 134,
-    "sessions": 30,
-    "sessions_ago": 45,
-    "date_range": "03-Sep-2026 \u2192 19-Oct-2026",
-    "entry": 313.75,
-    "stop": 359.81,
-    "target": 270.55,
-    "explain": "Double top: A \u20b9357.0 \u2248 C \u20b9355.5 (diff 0.4%). Neckline B \u20b9313.8 (\u221211.7% from peaks). Wait for daily close below neckline.",
-    "rules": "Two peaks ~same high; neckline = trough between; confirm close below neckline; target = height down.",
-    "timeframe": "Daily",
-    "interval": "1d",
-    "live": NaN,
     "gap_pct": 0,
     "extra_patterns": []
   },
