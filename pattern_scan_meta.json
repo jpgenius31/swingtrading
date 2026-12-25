@@ -1,9 +1,9 @@
 {
-  "rows": 3769,
+  "rows": 3770,
   "pattern": "ALL",
   "timeframe": "ALL",
   "timeframes": {
-    "1 Hour": 876,
+    "1 Hour": 877,
     "30 Min": 831,
     "Weekly": 487,
     "Daily": 826,
@@ -25,7 +25,7 @@
     "Shark": 54,
     "Descending Triangle": 176,
     "Ascending Triangle": 104,
-    "Falling Wedge": 84,
+    "Falling Wedge": 85,
     "Rising Wedge": 53,
     "Trendline S/R": 362,
     "Symmetrical Triangle": 76,
@@ -42,6 +42,6 @@
     "High & Tight Flag": 24
   },
   "stocks": 95,
-  "saved_at_ist": "2026-12-25 15:15:40 IST",
+  "saved_at_ist": "2026-12-25 16:58:21 IST",
   "source": "scan_job.run_all_pattern_scan_multi_tf"
 }
