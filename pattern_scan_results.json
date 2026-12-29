@@ -843,7 +843,7 @@
       [
         "A",
         49,
-        1620.470634461441
+        1620.4705107714956
       ],
       [
         "B",
@@ -860,7 +860,7 @@
       [
         "A",
         49,
-        1620.470634461441
+        1620.4705107714956
       ],
       [
         "B",
@@ -8240,7 +8240,7 @@
     "date_range": "13-Apr-2026 \u2192 07-Dec-2026",
     "entry": 133960.0,
     "stop": 127405.0,
-    "target": 149444.31,
+    "target": 149444.32,
     "explain": "Symmetrical triangle \u2014 wait for break of converging boundary.",
     "rules": "Converging highs and lows; break either way; target \u2248 triangle height.",
     "timeframe": "Weekly",
@@ -9447,7 +9447,7 @@
       [
         "A",
         43,
-        283.866153225412
+        283.86612180761034
       ],
       [
         "B",
@@ -9464,7 +9464,7 @@
       [
         "A",
         43,
-        283.866153225412
+        283.86612180761034
       ],
       [
         "B",
@@ -12642,7 +12642,7 @@
       [
         "P2",
         83,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "P3",
@@ -12659,7 +12659,7 @@
       [
         "P2",
         83,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "P3",
@@ -12912,7 +12912,7 @@
       [
         "P1",
         79,
-        138744.56387390738
+        138744.5800295239
       ],
       [
         "P2",
@@ -12929,7 +12929,7 @@
       [
         "P1",
         79,
-        138744.56387390738
+        138744.5800295239
       ],
       [
         "P2",
@@ -12948,8 +12948,8 @@
     "sessions_ago": 4,
     "date_range": "06-Jul-2026 \u2192 30-Nov-2026",
     "entry": 115187.3,
-    "stop": 140132.01,
-    "target": 110402.74,
+    "stop": 140132.03,
+    "target": 110402.72,
     "explain": "Three falling peaks \u20b9138744.6\u2192\u20b9133960.0. Break \u20b9115187.3 confirms supply.",
     "rules": "Three lower highs (falling peaks) then break of recent low \u2014 bearish structure shift.",
     "timeframe": "Weekly",
@@ -15228,7 +15228,7 @@
       [
         "P2",
         83,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "P3",
@@ -15245,7 +15245,7 @@
       [
         "P2",
         83,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "P3",
@@ -15278,7 +15278,7 @@
       [
         "P1",
         79,
-        138744.56387390738
+        138744.5800295239
       ],
       [
         "P2",
@@ -15295,7 +15295,7 @@
       [
         "P1",
         79,
-        138744.56387390738
+        138744.5800295239
       ],
       [
         "P2",
@@ -15314,8 +15314,8 @@
     "sessions_ago": 4,
     "date_range": "06-Jul-2026 \u2192 30-Nov-2026",
     "entry": 115187.3,
-    "stop": 140132.01,
-    "target": 91630.04,
+    "stop": 140132.03,
+    "target": 91630.03,
     "explain": "Triple top resistance ~\u20b9138744.6. Break \u20b9115187.3 confirms.",
     "rules": "Three peaks at resistance; break below intervening lows.",
     "timeframe": "Weekly",
@@ -15769,7 +15769,7 @@
       [
         "T2",
         83,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "T3",
@@ -15786,7 +15786,7 @@
       [
         "T2",
         83,
-        289.3728147203145
+        289.3727816745866
       ],
       [
         "T3",
@@ -17227,7 +17227,7 @@
       [
         "T1",
         79,
-        138744.56387390738
+        138744.5800295239
       ],
       [
         "T2",
@@ -17244,7 +17244,7 @@
       [
         "T1",
         79,
-        138744.56387390738
+        138744.5800295239
       ],
       [
         "T2",
@@ -17264,7 +17264,7 @@
     "date_range": "06-Jul-2026 \u2192 30-Nov-2026",
     "entry": 132620.4,
     "stop": 136639.2,
-    "target": 131567.72,
+    "target": 131567.71,
     "explain": "Resistance trendline 3 touches near \u20b9133960.0. Rejection or break decides.",
     "rules": "3+ touches on a support or resistance trendline; trade bounce or break with confirmation.",
     "timeframe": "Weekly",
@@ -31678,7 +31678,7 @@
       [
         "A",
         39,
-        1308.9416883452245
+        1308.9414464997099
       ],
       [
         "B",
@@ -31695,7 +31695,7 @@
       [
         "A",
         39,
-        1308.9416883452245
+        1308.9414464997099
       ],
       [
         "B",
@@ -86102,7 +86102,7 @@
       [
         "A",
         31,
-        211.05867552350435
+        211.05869064306577
       ],
       [
         "B",
@@ -86119,7 +86119,7 @@
       [
         "A",
         31,
-        211.05867552350435
+        211.05869064306577
       ],
       [
         "B",
@@ -93514,7 +93514,7 @@
       [
         "LS",
         72,
-        39916.57259357971
+        39916.568584859335
       ],
       [
         "H",
@@ -93531,7 +93531,7 @@
       [
         "LS",
         72,
-        39916.57259357971
+        39916.568584859335
       ],
       [
         "H",
@@ -93550,7 +93550,7 @@
     "sessions_ago": 12,
     "date_range": "18-May-2026 \u2192 05-Oct-2026",
     "entry": 33836.04,
-    "stop": 40315.74,
+    "stop": 40315.73,
     "target": 24268.2,
     "explain": "H&S head \u20b943403.9, neckline ~\u20b933836.0. Bearish on break below neckline.",
     "rules": "LS, higher head, RS; neckline break down; target = head\u2212neckline.",
@@ -113378,7 +113378,7 @@
       [
         "B",
         31,
-        211.05867552350435
+        211.05869064306577
       ],
       [
         "C",
@@ -113395,7 +113395,7 @@
       [
         "B",
         31,
-        211.05867552350435
+        211.05869064306577
       ],
       [
         "C",
@@ -118049,7 +118049,7 @@
       [
         "LS",
         77,
-        173.18241746423865
+        173.18240170932972
       ],
       [
         "H",
@@ -118066,7 +118066,7 @@
       [
         "LS",
         77,
-        173.18241746423865
+        173.18240170932972
       ],
       [
         "H",
@@ -133671,7 +133671,7 @@
       [
         "A",
         27,
-        144.0894923710103
+        144.08952376978098
       ],
       [
         "B",
@@ -133688,7 +133688,7 @@
       [
         "A",
         27,
-        144.0894923710103
+        144.08952376978098
       ],
       [
         "B",
@@ -133730,7 +133730,7 @@
     "sessions_ago": 21,
     "date_range": "09-Mar-2026 \u2192 03-Aug-2026",
     "entry": 43403.88,
-    "stop": 38796.76,
+    "stop": 38796.77,
     "target": 53111.58,
     "explain": "Flag: pole +32.5%, flag range \u20b94607.1. Buy above \u20b943403.9.",
     "rules": "Sharp pole + tight counter-trend channel; break in pole direction; target \u2248 pole length.",
@@ -133753,7 +133753,7 @@
     "sessions_ago": 21,
     "date_range": "09-Mar-2026 \u2192 03-Aug-2026",
     "entry": 43403.88,
-    "stop": 38796.76,
+    "stop": 38796.77,
     "target": 53111.58,
     "explain": "Pennant: pole +32.5%, flag range \u20b94607.1. Buy above \u20b943403.9.",
     "rules": "Sharp pole + small converging triangle; break with pole; target \u2248 pole length.",
@@ -133776,7 +133776,7 @@
     "sessions_ago": 21,
     "date_range": "09-Mar-2026 \u2192 03-Aug-2026",
     "entry": 43403.88,
-    "stop": 38796.76,
+    "stop": 38796.77,
     "target": 53111.58,
     "explain": "High & Tight Flag: pole +32.5%, flag range \u20b94607.1. Buy above \u20b943403.9.",
     "rules": "Very strong advance (\u226530\u201350% pole) then tight flag; high historical reliability when strict.",
